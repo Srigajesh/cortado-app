@@ -58,8 +58,7 @@ class _AdCarouselState extends ConsumerState<AdCarousel> {
 
   void _open(AdBanner ad) {
     final menu = ref.read(menuCategoryProvider.notifier);
-    menu.clear();
-    if (ad.category != null) menu.select(ad.category!);
+    menu.select(ad.category);
     ref.read(shellIndexProvider.notifier).select(ShellTab.menu);
   }
 
@@ -137,7 +136,6 @@ class _AdCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final light = Color.lerp(ad.background, Colors.white, 0.28)!;
     return PressableScale(
       onTap: onTap,
       scale: 0.98,
@@ -151,92 +149,51 @@ class _AdCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(28),
           child: LayoutBuilder(
             builder: (_, c) => Stack(
+              fit: StackFit.expand,
               children: [
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [light, ad.background, ad.background],
-                        stops: const [0, 0.3, 1],
-                      ),
-                    ),
-                  ),
+                // Full-bleed campaign artwork (2:1); products sit on the right.
+                Image.asset(
+                  ad.image,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.centerRight,
+                  cacheWidth: 900,
                 ),
-                // Soft decorative rings behind the copy.
-                Positioned(
-                  left: -40,
-                  top: -50,
-                  child: _Ring(
-                    size: 150,
-                    color: Colors.white.withValues(alpha: 0.18),
-                  ),
-                ),
-                Positioned(
-                  left: 70,
-                  bottom: -70,
-                  child: _Ring(
-                    size: 120,
-                    color: Colors.white.withValues(alpha: 0.12),
-                  ),
-                ),
-                // Product art (shot on white) multiplied onto the banner colour.
-                Positioned(
-                  right: 0,
-                  bottom: 0,
-                  width: c.maxWidth * 0.62,
-                  child: Image.asset(
-                    ad.image,
-                    fit: BoxFit.fitWidth,
-                    alignment: Alignment.bottomRight,
-                    color: ad.background,
-                    colorBlendMode: BlendMode.multiply,
-                    cacheWidth: 700,
-                  ),
-                ),
+                // Left copy lives on the artwork's empty half; no scrim so the
+                // original colours stay true.
                 Padding(
                   padding: const EdgeInsets.fromLTRB(18, 16, 0, 16),
-                  child: SizedBox(
-                    width: c.maxWidth * 0.5,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              ad.eyebrow,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTypography.labelSmall.copyWith(
-                                color: ad.foreground.withValues(alpha: 0.75),
-                                fontSize: 10,
-                                letterSpacing: 1,
-                              ),
+                  child: Align(
+                    alignment: Alignment.bottomLeft,
+                    child: SizedBox(
+                      width: c.maxWidth * 0.46,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            ad.eyebrow,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.labelSmall.copyWith(
+                              color: ad.foreground.withValues(alpha: 0.8),
+                              fontSize: 10,
+                              letterSpacing: 1,
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              ad.title,
-                              maxLines: 3,
-                              style: AppTypography.display18.copyWith(
-                                color: ad.foreground,
-                                fontSize: 15,
-                                height: 1.25,
-                              ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            ad.title,
+                            maxLines: 2,
+                            style: AppTypography.display18.copyWith(
+                              color: ad.foreground,
+                              fontSize: 15,
+                              height: 1.25,
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              ad.subtitle,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTypography.caption.copyWith(
-                                color: ad.foreground.withValues(alpha: 0.85),
-                              ),
-                            ),
-                          ],
-                        ),
-                        _CtaPill(label: ad.cta, fill: ad.ctaFill),
-                      ],
+                          ),
+                          const SizedBox(height: 10),
+                          _CtaPill(label: ad.cta, fill: ad.ctaFill),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -247,19 +204,6 @@ class _AdCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _Ring extends StatelessWidget {
-  const _Ring({required this.size, required this.color});
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    decoration: BoxDecoration(shape: BoxShape.circle, color: color),
-  );
 }
 
 class _CtaPill extends StatelessWidget {

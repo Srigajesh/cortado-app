@@ -25,8 +25,7 @@ abstract final class AppAssets {
   static const String plus = '$_icons/plus.svg';
   static const String adIced = '$_img/ads/ad_iced.jpg';
   static const String adHot = '$_img/ads/ad_hot.jpg';
-  static const String adSweet = '$_img/ads/ad_sweet.jpg';
-  static const String adBrew = '$_img/ads/ad_brew.jpg';
+  static const String adBakery = '$_img/ads/ad_bakery.jpg';
   static const String filterButton = '$_icons/filter_button.svg';
   static const String sortArrow = '$_icons/sort_arrow.svg';
   static const String navHome = '$_icons/nav_home.svg';

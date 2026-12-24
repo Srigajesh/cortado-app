@@ -92,7 +92,8 @@ class ProductCard extends StatelessWidget {
                           alignment: Alignment.centerLeft,
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
-                            child: _PricePill(Formatters.bhd(product.price)),
+                            alignment: Alignment.centerLeft,
+                            child: _Price(product.price),
                           ),
                         ),
                       ),
@@ -128,29 +129,34 @@ class ProductCard extends StatelessWidget {
   }
 }
 
-class _PricePill extends StatelessWidget {
-  const _PricePill(this.text);
-  final String text;
+/// Price as text, not a pill: the orange add button stays the one strong
+/// call-to-action, while the amount is still the boldest thing in the card.
+class _Price extends StatelessWidget {
+  const _Price(this.value);
+  final double value;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-      decoration: BoxDecoration(
-        gradient: AppColors.greenPillGradient,
-        borderRadius: BorderRadius.circular(999),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x2E1A3326),
-            offset: Offset(0, 3),
-            blurRadius: 8,
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: 'BHD ',
+            style: AppTypography.labelSmall.copyWith(
+              fontSize: 11,
+              color: AppColors.textSecondary,
+            ),
+          ),
+          TextSpan(
+            text: Formatters.number(value),
+            style: AppTypography.priceLarge.copyWith(
+              fontSize: 17,
+              color: AppColors.green,
+            ),
           ),
         ],
       ),
-      child: Text(
-        text,
-        style: AppTypography.labelBold.copyWith(color: AppColors.white),
-      ),
+      maxLines: 1,
     );
   }
 }

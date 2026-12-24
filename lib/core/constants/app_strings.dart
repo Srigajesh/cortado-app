@@ -68,6 +68,9 @@ abstract final class AppStrings {
   static const String catBakery = 'Bakery';
   static const String catCold = 'Cold Drinks';
   static const String catHot = 'Hot Drinks';
+  static const String catAll = 'All';
+  static const String catMerch = 'Merch';
+  static const String catBeans = 'Coffee Beans';
   static const String popularNow = 'Popular now';
   static const String quickReorder = 'Quick reorder';
   static const String promoTitle1 = 'Get 30% off';

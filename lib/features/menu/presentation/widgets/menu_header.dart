@@ -10,7 +10,7 @@ import '../../../../core/widgets/app_back_button.dart';
 import '../../../../core/widgets/app_svg.dart';
 import '../../../../core/widgets/pressable_scale.dart';
 import '../../../home/domain/product.dart';
-import '../../../home/presentation/widgets/category_tiles.dart';
+import 'menu_filter_chips.dart';
 
 /// Green band: back + title, search with filter, category tiles.
 class MenuHeader extends StatelessWidget {
@@ -29,7 +29,7 @@ class MenuHeader extends StatelessWidget {
   final ProductCategory? selected;
   final VoidCallback onBack, onVoice, onFilter;
   final ValueChanged<String> onQuery;
-  final ValueChanged<ProductCategory> onCategory;
+  final ValueChanged<ProductCategory?> onCategory;
 
   @override
   Widget build(BuildContext context) {
@@ -134,11 +134,8 @@ class MenuHeader extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: AppSpacing.m),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.l),
-                child: CategoryTiles(selected: selected, onSelect: onCategory),
-              ),
+              const SizedBox(height: AppSpacing.l),
+              MenuFilterChips(selected: selected, onSelect: onCategory),
             ],
           ),
         ),

@@ -1,5 +1,5 @@
 /// Menu section a product belongs to.
-enum ProductCategory { merch, cold, hot, sweets }
+enum ProductCategory { cold, hot, sweets, merch, beans }
 
 class Product {
   const Product({

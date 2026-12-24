@@ -4,6 +4,7 @@ import 'package:cortado_app/core/widgets/app_back_button.dart';
 import 'package:cortado_app/core/widgets/pressable_scale.dart';
 import 'package:cortado_app/features/cart/presentation/cart_screen.dart';
 import 'package:cortado_app/features/profile/presentation/profile_tab.dart';
+import 'package:cortado_app/features/menu/presentation/widgets/menu_filter_chips.dart';
 import 'package:cortado_app/features/home/presentation/widgets/product_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -225,20 +226,37 @@ void main() {
       await _verify(t, '1111');
       await _createAccount(t);
       // Ad carousel: swipe to the next banner, CTA opens the menu
-      expect(find.text('ICED SEASON'), findsOneWidget);
-      await t.drag(find.text('ICED SEASON'), const Offset(-250, 0));
+      expect(find.text('TASTE OF CORTADO'), findsOneWidget);
+      await t.drag(find.text('TASTE OF CORTADO'), const Offset(-250, 0));
       await t.pumpAndSettle();
-      expect(find.text('FRESH BREWS'), findsOneWidget);
+      expect(find.text('ICED SEASON'), findsOneWidget);
       expect(t.takeException(), isNull);
       // Menu: category tile → items, tile again → Brewing Products
       await t.tap(find.text(AppStrings.catCold));
       await t.pumpAndSettle();
       expect(find.text('18 items'), findsOneWidget);
       expect(t.takeException(), isNull);
-      await t.tap(find.text(AppStrings.catCold));
+      await t.scrollUntilVisible(
+        find.text(AppStrings.catMerch),
+        80,
+        scrollable: find.descendant(
+          of: find.byType(MenuFilterChips),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await t.pump(const Duration(milliseconds: 600));
+      await t.tap(find.text(AppStrings.catMerch));
       await t.pumpAndSettle();
       expect(find.text('11 items'), findsOneWidget);
       expect(find.text('Manual Coffee Grinder'), findsOneWidget);
+      await t.drag(find.byType(MenuFilterChips), const Offset(800, 0));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.ensureVisible(find.text(AppStrings.catAll));
+      await t.pump(const Duration(milliseconds: 600));
+      await t.tap(find.text(AppStrings.catAll));
+      await t.pumpAndSettle();
+      await t.pump(const Duration(milliseconds: 600));
+      expect(find.text('63 items'), findsOneWidget);
       expect(t.takeException(), isNull);
       await t.tap(find.byType(AppBackButton).last);
       await t.pumpAndSettle();

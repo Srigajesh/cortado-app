@@ -16,6 +16,9 @@ abstract interface class MenuRepository {
   /// Brewing gear & mugs (Menu → Brewing Products).
   List<Product> merch();
 
+  /// Coffee beans (250 g bags).
+  List<Product> beans();
+
   /// Whole catalog (menu search).
   List<Product> all();
   ReorderItem usual();
@@ -116,11 +119,31 @@ class FakeMenuRepository implements MenuRepository {
       _p(slug, name, sub, price, ProductCategory.merch),
   ];
 
+  late final _beans = [
+    for (final (slug, name, origin) in const [
+      ('beans_bela_vista', 'Bela Vista', 'Brazil'),
+      ('beans_duranzo', 'Durazno', 'Guatemala'),
+      ('beans_elchorro', 'El Chorro', 'Guatemala'),
+      ('beans_eljardin', 'El Jardin', 'Costa Rica'),
+      ('beans_hambela', 'Hambela', 'Ethiopia'),
+      ('beans_limu', 'Limu', 'Ethiopia'),
+      ('beans_musha', 'Musha', 'Rwanda'),
+      ('beans_san_isidro', 'San Isidro', 'Premium'),
+      ('beans_tamara', 'Tamara', 'Colombia'),
+      ('beans_italian_blend', 'Italian Blend', 'House blend'),
+      ('beans_decaf_italian_blend', 'Decaf Italian Blend', 'House blend'),
+    ])
+      _p(slug, name, '$origin · 250 g', 9.5, ProductCategory.beans),
+  ];
+
   @override
   List<Product> merch() => _merch;
 
   @override
-  List<Product> all() => [..._merch, ..._iced, ..._hot, ..._sweets];
+  List<Product> beans() => _beans;
+
+  @override
+  List<Product> all() => [..._iced, ..._hot, ..._sweets, ..._merch, ..._beans];
 
   @override
   List<Product> popular() => _iced;

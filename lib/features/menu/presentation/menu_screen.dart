@@ -65,14 +65,34 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
     MenuSort.name => 'Name',
   };
 
-  static String _title(ProductCategory? c, bool searching) {
-    if (searching) return AppStrings.searchResults;
-    return switch (c) {
-      ProductCategory.sweets => AppStrings.catBakery,
-      ProductCategory.cold => AppStrings.catCold,
-      ProductCategory.hot => AppStrings.catHot,
-      _ => AppStrings.brewingProducts,
-    };
+  static String _title(ProductCategory c) => switch (c) {
+    ProductCategory.cold => AppStrings.catCold,
+    ProductCategory.hot => AppStrings.catHot,
+    ProductCategory.sweets => AppStrings.catBakery,
+    ProductCategory.merch => AppStrings.brewingProducts,
+    ProductCategory.beans => AppStrings.catBeans,
+  };
+
+  void _add(Product p) {
+    ref.read(cartProvider.notifier).addProduct(p);
+    AppSnackbar.show(context, AppStrings.added(p.name));
+  }
+
+  /// One titled section per category when browsing All; a single section
+  /// otherwise (search results are always one flat list).
+  List<(String, List<Product>)> _sections(List<Product> items, bool searching) {
+    if (searching) return [(AppStrings.searchResults, items)];
+    return [
+      for (final c in ProductCategory.values)
+        if (items.any((p) => p.category == c))
+          (
+            _title(c),
+            [
+              for (final p in items)
+                if (p.category == c) p,
+            ],
+          ),
+    ];
   }
 
   @override
@@ -126,30 +146,31 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
                           onSort: _pickSort,
                         ),
                         const SizedBox(height: AppSpacing.l),
-                        Text(
-                          _title(category, searching).toUpperCase(),
-                          style: AppTypography.display18.copyWith(
-                            color: AppColors.green,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.l),
                         AnimatedSwitcher(
                           duration: AppDurations.normal,
                           child: items.isEmpty
                               ? const _NoResults(key: ValueKey('none'))
-                              : _Grid(
+                              : Column(
                                   key: ValueKey('$category$query$sort'),
-                                  items: items,
-                                  onAdd: (p) {
-                                    ref
-                                        .read(cartProvider.notifier)
-                                        .addProduct(p);
-                                    AppSnackbar.show(
-                                      context,
-                                      AppStrings.added(p.name),
-                                    );
-                                  },
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    for (final (i, sec) in _sections(
+                                      items,
+                                      searching,
+                                    ).indexed) ...[
+                                      if (i > 0)
+                                        const SizedBox(height: AppSpacing.xl),
+                                      Text(
+                                        sec.$1.toUpperCase(),
+                                        style: AppTypography.display18.copyWith(
+                                          color: AppColors.green,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
+                                      const SizedBox(height: AppSpacing.m),
+                                      _Grid(items: sec.$2, onAdd: _add),
+                                    ],
+                                  ],
                                 ),
                         ),
                       ],
@@ -217,7 +238,7 @@ class _Toolbar extends StatelessWidget {
 
 /// Two-up grid; each row is as tall as its taller card.
 class _Grid extends StatelessWidget {
-  const _Grid({super.key, required this.items, required this.onAdd});
+  const _Grid({required this.items, required this.onAdd});
   final List<Product> items;
   final ValueChanged<Product> onAdd;
 

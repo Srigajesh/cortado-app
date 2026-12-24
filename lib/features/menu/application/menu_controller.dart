@@ -3,13 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../home/data/menu_repository.dart';
 import '../../home/domain/product.dart';
 
-/// Selected category tile; null shows the default "Brewing Products" section.
+/// Selected filter chip; null = All categories.
 class MenuCategoryController extends Notifier<ProductCategory?> {
   @override
   ProductCategory? build() => null;
 
-  /// Tapping the active tile again clears the filter.
-  void select(ProductCategory c) => state = state == c ? null : c;
+  void select(ProductCategory? c) => state = c;
   void clear() => state = null;
 }
 
@@ -52,7 +51,7 @@ final menuItemsProvider = Provider<List<Product>>((ref) {
       ? repo.all().where((p) => p.name.toLowerCase().contains(query)).toList()
       : repo
             .all()
-            .where((p) => p.category == (category ?? ProductCategory.merch))
+            .where((p) => category == null || p.category == category)
             .toList();
 
   switch (sort) {

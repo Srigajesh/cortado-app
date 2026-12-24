@@ -47,6 +47,9 @@ abstract final class Formatters {
     return 'BHD $s';
   }
 
+  /// Amount only (no currency), one decimal: 5.2 / 20.2.
+  static String number(double v) => v.toStringAsFixed(1);
+
   static String bhd(double v, {int decimals = 1}) =>
       'BHD ${v.toStringAsFixed(decimals)}';
 }

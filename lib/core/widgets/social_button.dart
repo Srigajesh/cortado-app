@@ -4,6 +4,7 @@ import '../constants/app_colors.dart';
 import '../constants/app_dimens.dart';
 import '../theme/app_typography.dart';
 import 'pressable_scale.dart';
+import '../constants/app_shadows.dart';
 
 /// Full-width social sign-in button (light or dark variant).
 class SocialButton extends StatelessWidget {
@@ -35,13 +36,7 @@ class SocialButton extends StatelessWidget {
           color: dark ? AppColors.green : AppColors.white,
           borderRadius: BorderRadius.circular(AppRadius.social),
           border: dark ? null : Border.all(color: AppColors.border),
-          boxShadow: const [
-            BoxShadow(
-              color: AppColors.shadowSoft,
-              offset: Offset(0, 2),
-              blurRadius: 2,
-            ),
-          ],
+          boxShadow: AppShadows.field,
         ),
         foregroundDecoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.social),

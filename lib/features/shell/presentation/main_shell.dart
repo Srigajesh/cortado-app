@@ -1,9 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/widgets/app_snackbar.dart';
 import '../../branches/presentation/branches_screen.dart';
+import '../../menu/presentation/menu_screen.dart';
 import '../../cart/application/cart_controller.dart';
 import '../../cart/presentation/cart_screen.dart';
 import '../application/shell_controller.dart';
@@ -26,13 +25,15 @@ class MainShell extends ConsumerWidget {
           BranchesScreen(),
           CartScreen(),
           ProfileTab(),
+          MenuScreen(),
         ],
       ),
       bottomNavigationBar: AppBottomNav(
         index: index,
         cartCount: ref.watch(cartCountProvider),
         onSelected: ref.read(shellIndexProvider.notifier).select,
-        onOrder: () => AppSnackbar.show(context, AppStrings.comingSoon),
+        onOrder: () =>
+            ref.read(shellIndexProvider.notifier).select(ShellTab.menu),
       ),
     );
   }

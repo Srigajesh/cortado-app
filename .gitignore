@@ -50,3 +50,6 @@ app.*.map.json
 # macOS AppleDouble files created on external drives
 ._*
 .DS_Store
+
+# Raw source photos (large); only the optimised assets/ copies are tracked
+Cortado Menu Brewing Products 2025/

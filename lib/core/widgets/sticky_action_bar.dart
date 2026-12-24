@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/app_dimens.dart';
+import '../constants/app_shadows.dart';
 
 /// Frosted bottom action area pinned above the keyboard-safe inset.
 class StickyActionBar extends StatelessWidget {
@@ -15,13 +16,7 @@ class StickyActionBar extends StatelessWidget {
       decoration: const BoxDecoration(
         color: AppColors.stickyFill,
         borderRadius: AppRadius.sheetTop,
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x1A1A3326),
-            offset: Offset(0, -6),
-            blurRadius: 24,
-          ),
-        ],
+        boxShadow: AppShadows.sheetTop,
       ),
       child: Padding(
         padding: EdgeInsets.fromLTRB(

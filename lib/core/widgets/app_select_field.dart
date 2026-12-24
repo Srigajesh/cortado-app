@@ -5,6 +5,7 @@ import '../constants/app_dimens.dart';
 import '../constants/app_durations.dart';
 import '../theme/app_typography.dart';
 import 'pressable_scale.dart';
+import '../constants/app_shadows.dart';
 
 /// Tap-to-open field (dropdown / date picker trigger) that matches [AppTextField].
 class AppSelectField extends StatelessWidget {
@@ -58,13 +59,7 @@ class AppSelectField extends StatelessWidget {
                 color: borderColor,
                 width: hasError || isOpen ? 1.5 : 1,
               ),
-              boxShadow: const [
-                BoxShadow(
-                  color: AppColors.shadowField,
-                  offset: Offset(0, 3),
-                  blurRadius: 10,
-                ),
-              ],
+              boxShadow: AppShadows.field,
             ),
             child: Row(
               children: [

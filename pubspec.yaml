@@ -61,6 +61,8 @@ flutter:
     - assets/images/splash/
     - assets/images/onboarding/
     - assets/images/home/
+    - assets/images/products/
+    - assets/images/ads/
     - assets/images/branches/
     - assets/images/cart/
     - assets/images/orders/
@@ -70,3 +72,13 @@ flutter:
     - family: OpenSans
       fonts:
         - asset: assets/fonts/OpenSans.ttf
+    - family: LemonMilk
+      fonts:
+        - asset: assets/fonts/LEMONMILK-Light.otf
+          weight: 300
+        - asset: assets/fonts/LEMONMILK-Regular.otf
+          weight: 400
+        - asset: assets/fonts/LEMONMILK-Medium.otf
+          weight: 500
+        - asset: assets/fonts/LEMONMILK-Bold.otf
+          weight: 700

@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../core/widgets/cropped_image.dart';
 import '../../../../core/widgets/pressable_scale.dart';
 import '../../domain/product.dart';
+import '../../../../core/constants/app_shadows.dart';
 
 class ReorderCard extends StatelessWidget {
   const ReorderCard({super.key, required this.item, required this.onReorder});
@@ -23,13 +23,7 @@ class ReorderCard extends StatelessWidget {
         color: AppColors.cardFill,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppColors.white, width: 1.5),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.cardShadow,
-            offset: Offset(0, 6),
-            blurRadius: 20,
-          ),
-        ],
+        boxShadow: AppShadows.card,
       ),
       child: Row(
         children: [
@@ -40,9 +34,10 @@ class ReorderCard extends StatelessWidget {
               height: _imageHeight,
               child: ColoredBox(
                 color: const Color(0xFFF8F3EB),
-                child: CroppedImage(
+                child: Image.asset(
                   item.image,
-                  crop: item.crop,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.center,
                   cacheWidth: 400,
                 ),
               ),
@@ -92,14 +87,7 @@ class ReorderCard extends StatelessWidget {
                           gradient: AppColors.primaryGradient,
                           borderRadius: BorderRadius.circular(999),
                           border: Border.all(color: AppColors.buttonBorder),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Color(0x4DB05433),
-                              offset: Offset(0, 8),
-                              blurRadius: 20,
-                              spreadRadius: -2,
-                            ),
-                          ],
+                          boxShadow: AppShadows.accent,
                         ),
                         child: Text(
                           AppStrings.reorder,

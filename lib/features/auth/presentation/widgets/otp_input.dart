@@ -5,6 +5,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_durations.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/constants/app_shadows.dart';
 
 /// Four-box one-time-code input. A transparent [TextField] on top captures the
 /// keyboard (so paste / autofill / SMS suggestions work); boxes only render.
@@ -148,13 +149,7 @@ class _OtpBox extends StatelessWidget {
         color: AppColors.white,
         borderRadius: BorderRadius.circular(28),
         border: Border.all(color: border, width: focused || error ? 2 : 1),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.otpShadow,
-            offset: Offset(0, 6),
-            blurRadius: 10,
-          ),
-        ],
+        boxShadow: AppShadows.cardSm,
       ),
       child: AnimatedSwitcher(
         duration: AppDurations.fast,

@@ -3,11 +3,9 @@ abstract final class AppStrings {
   // Onboarding
   static const String onboardingHeadline =
       'Your favourite brew, ahead of the queue.';
-  static const List<String> onboardingValueProps = [
-    'Order ahead and skip the line',
-    'Earn points on every cup',
-    'Pick up in store, curbside or delivery',
-  ];
+  static const String onboardingBadge = 'ORDER AHEAD';
+  static const String onboardingOverlay = 'SIP FIRST.\nSKIP THE\nQUEUE.';
+  static const String onboardingTitle = 'Welcome to Cortado';
   static const String getStarted = 'Get started';
   static const String alreadyHaveAccount = 'Already have an account?';
   static const String signInLink = 'Sign in';
@@ -92,6 +90,20 @@ abstract final class AppStrings {
   static const String myOrders = 'My Orders';
   static const String myProfile = 'My Profile';
 
+  // Menu
+  static const String menuTitle = 'Menu';
+  static const String searchMenu = 'Search the menu';
+  static const String brewingProducts = 'Brewing Products';
+  static String itemCount(int n) => n == 1 ? '1 item' : '$n items';
+  static String sortLabel(String s) => 'Sort: $s';
+  static const String sortBy = 'Sort by';
+  static const String sortPopular = 'Popular';
+  static const String sortPriceLow = 'Price: Low to High';
+  static const String sortPriceHigh = 'Price: High to Low';
+  static const String sortName = 'Name A–Z';
+  static const String searchResults = 'Search results';
+  static const String noResults = 'No items match your search';
+
   // Branches
   static const String cafesTitle = 'Ready to Order? Pick a Cafe';
   static const String cafesSubtitle =
@@ -132,6 +144,8 @@ abstract final class AppStrings {
   static const String undo = 'Undo';
   static String wallet(String bal) => 'Wallet ($bal)';
   static const String applePay = 'Apple Pay';
+  static const String walletCaption = 'Available balance';
+  static const String applePayCaption = 'Pay with Face ID';
   static const String chooseOrderType = 'Choose order type';
 
   // Orders

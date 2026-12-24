@@ -1,4 +1,5 @@
-import '../../../core/widgets/cropped_image.dart';
+/// Menu section a product belongs to.
+enum ProductCategory { merch, cold, hot, sweets }
 
 class Product {
   const Product({
@@ -7,7 +8,7 @@ class Product {
     required this.subtitle,
     required this.price,
     required this.image,
-    required this.crop,
+    required this.category,
   });
 
   final String id;
@@ -15,7 +16,7 @@ class Product {
   final String subtitle;
   final double price;
   final String image;
-  final ImageCrop crop;
+  final ProductCategory category;
 }
 
 /// A past order shown in "Your usual".
@@ -26,7 +27,6 @@ class ReorderItem {
     required this.subtitle,
     required this.total,
     required this.image,
-    required this.crop,
   });
 
   final String id;
@@ -34,7 +34,6 @@ class ReorderItem {
   final String subtitle;
   final double total;
   final String image;
-  final ImageCrop crop;
 }
 
 enum HomeTab { popular, quickReorder }

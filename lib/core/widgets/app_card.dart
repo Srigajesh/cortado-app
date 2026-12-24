@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../constants/app_colors.dart';
+import '../constants/app_shadows.dart';
 
 /// Frosted white card used across list/summary surfaces.
 class AppCard extends StatelessWidget {
@@ -32,13 +33,7 @@ class AppCard extends StatelessWidget {
         color: AppColors.cardFill,
         borderRadius: BorderRadius.circular(radius),
         border: Border.all(color: borderColor, width: 1.5),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.cardShadow,
-            offset: const Offset(0, 6),
-            blurRadius: soft ? 20 : 10,
-          ),
-        ],
+        boxShadow: soft ? AppShadows.card : AppShadows.cardSm,
       ),
       child: child,
     );

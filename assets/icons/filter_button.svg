@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Filter button">
+<rect width="48" height="48" rx="24" fill="white"/>
+<rect id="Rectangle" x="14" y="18" width="20" height="2" rx="1" fill="#284734"/>
+<circle id="Ellipse" cx="29.5" cy="19" r="2.5" fill="white" stroke-width="2" stroke="#284734"/>
+<rect id="Rectangle_2" x="14" y="29" width="20" height="2" rx="1" fill="#284734"/>
+<circle id="Ellipse_2" cx="16.5" cy="30" r="2.5" fill="white" stroke-width="2" stroke="#284734"/>
+</g>
+</svg>

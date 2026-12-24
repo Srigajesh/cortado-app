@@ -8,7 +8,7 @@ abstract final class AppAssets {
   static const String logoRoasters = '$_img/splash/logo_roasters.svg';
 
   // Onboarding illustration
-  static const String onboardingDir = '$_img/onboarding';
+  static const String onboardingHero = '$_img/onboarding/hero.jpg';
 
   // Icons
   static const String bulletDot = '$_icons/bullet_dot.svg';
@@ -23,6 +23,12 @@ abstract final class AppAssets {
   static const String search = '$_icons/search.svg';
   static const String mic = '$_icons/mic.svg';
   static const String plus = '$_icons/plus.svg';
+  static const String adIced = '$_img/ads/ad_iced.jpg';
+  static const String adHot = '$_img/ads/ad_hot.jpg';
+  static const String adSweet = '$_img/ads/ad_sweet.jpg';
+  static const String adBrew = '$_img/ads/ad_brew.jpg';
+  static const String filterButton = '$_icons/filter_button.svg';
+  static const String sortArrow = '$_icons/sort_arrow.svg';
   static const String navHome = '$_icons/nav_home.svg';
   static const String navBranches = '$_icons/nav_branches.svg';
   static const String navOrder = '$_icons/nav_order.svg';
@@ -77,8 +83,7 @@ abstract final class AppAssets {
   static const String catBakery = '$_home/cat_bakery.png';
   static const String cupCold = '$_home/cup_cold.png';
   static const String cupHot = '$_home/cup_hot.png';
-  static const String prodIceSpanish = '$_home/prod_ice_spanish.png';
-  static const String prodSaltedCaramel = '$_home/prod_salted_caramel.png';
-  static const String prodBlackBerry = '$_home/prod_black_berry.png';
-  static const String reorderLatte = '$_home/reorder_latte.png';
+
+  /// Menu photo by file slug (see assets/images/products/).
+  static String product(String slug) => 'assets/images/products/$slug.jpg';
 }

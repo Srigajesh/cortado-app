@@ -7,6 +7,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_svg.dart';
 import '../../../../core/widgets/pressable_scale.dart';
+import '../../../../core/constants/app_shadows.dart';
 
 /// Floating bottom bar: four destinations around a centre Order action.
 class AppBottomNav extends StatelessWidget {
@@ -31,13 +32,7 @@ class AppBottomNav extends StatelessWidget {
         color: AppColors.navSurface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         border: Border.all(color: AppColors.navBorder),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.navShadow,
-            offset: Offset(0, -6),
-            blurRadius: 12,
-          ),
-        ],
+        boxShadow: AppShadows.sheetTop,
       ),
       child: Padding(
         padding: EdgeInsets.only(bottom: inset * 0.6),
@@ -106,6 +101,7 @@ class _NavItem extends StatelessWidget {
       builder: (_, _) => SizedBox(
         width: 56,
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
             Stack(
@@ -114,7 +110,7 @@ class _NavItem extends StatelessWidget {
                 AnimatedContainer(
                   duration: AppDurations.normal,
                   curve: AppCurves.standard,
-                  width: 40,
+                  width: active ? 52 : 40,
                   height: 32,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
@@ -123,11 +119,27 @@ class _NavItem extends StatelessWidget {
                         : const Color(0x00B15533),
                     borderRadius: BorderRadius.circular(999),
                   ),
-                  child: TweenAnimationBuilder<Color?>(
-                    tween: ColorTween(end: color),
-                    duration: AppDurations.fast,
-                    builder: (_, c, _) =>
-                        AppSvg(icon, width: 24, height: 24, color: c),
+                  // Selected icon pops up with a small bounce and lifts 2px.
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(end: active ? 1 : 0),
+                    duration: AppDurations.slow,
+                    curve: active ? Curves.elasticOut : Curves.easeOut,
+                    builder: (_, t, _) => Transform.translate(
+                      offset: Offset(0, -2 * t),
+                      child: Transform.scale(
+                        scale: 1 + 0.18 * t,
+                        child: AppSvg(
+                          icon,
+                          width: 24,
+                          height: 24,
+                          color: Color.lerp(
+                            AppColors.iconMuted,
+                            AppColors.orange,
+                            t.clamp(0, 1),
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
                 if (badge > 0)
@@ -185,14 +197,7 @@ class _OrderFab extends StatelessWidget {
         decoration: const BoxDecoration(
           shape: BoxShape.circle,
           gradient: AppColors.primaryGradient,
-          boxShadow: [
-            BoxShadow(
-              color: Color(0x73B05433),
-              offset: Offset(0, 8),
-              blurRadius: 20,
-              spreadRadius: -2,
-            ),
-          ],
+          boxShadow: AppShadows.accent,
         ),
         child: const AppSvg(AppAssets.navOrder, width: 28, height: 28),
       ),

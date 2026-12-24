@@ -1,5 +1,3 @@
-import '../../../core/widgets/cropped_image.dart';
-
 enum OrderType {
   takeAway(
     'Take Away',
@@ -40,7 +38,6 @@ class CartLine {
     required this.name,
     required this.unitPrice,
     required this.image,
-    this.crop,
     this.qty = 1,
   });
 
@@ -48,18 +45,11 @@ class CartLine {
   final String name;
   final double unitPrice;
   final String image;
-  final ImageCrop? crop;
   final int qty;
 
   double get total => unitPrice * qty;
-  CartLine withQty(int q) => CartLine(
-    id: id,
-    name: name,
-    unitPrice: unitPrice,
-    image: image,
-    crop: crop,
-    qty: q,
-  );
+  CartLine withQty(int q) =>
+      CartLine(id: id, name: name, unitPrice: unitPrice, image: image, qty: q);
 }
 
 class CartState {

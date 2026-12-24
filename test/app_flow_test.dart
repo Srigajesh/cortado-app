@@ -1,5 +1,6 @@
 import 'package:cortado_app/app/app.dart';
 import 'package:cortado_app/core/constants/app_strings.dart';
+import 'package:cortado_app/core/widgets/app_back_button.dart';
 import 'package:cortado_app/core/widgets/pressable_scale.dart';
 import 'package:cortado_app/features/cart/presentation/cart_screen.dart';
 import 'package:cortado_app/features/profile/presentation/profile_tab.dart';
@@ -115,14 +116,15 @@ void main() {
     await t.tap(find.text(AppStrings.quickReorder));
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
-    await t.tap(
-      find.descendant(
-        of: find.byType(ProductCard).first,
-        matching: find.byType(PressableScale),
-      ),
+    final addBtn = find.descendant(
+      of: find.byType(ProductCard).first,
+      matching: find.byType(PressableScale),
     );
+    await t.ensureVisible(addBtn);
+    await t.pumpAndSettle();
+    await t.tap(addBtn);
     await t.pump();
-    expect(find.text(AppStrings.added('Black Berry')), findsOneWidget);
+    expect(find.text(AppStrings.added('Solo Espresso')), findsOneWidget);
     await t.pump(const Duration(seconds: 1));
     await t.pump(const Duration(seconds: 5));
     await t.pumpAndSettle();
@@ -140,7 +142,7 @@ void main() {
     // Cart → promo → checkout → Orders
     await t.tap(find.text(AppStrings.navCart));
     await t.pumpAndSettle();
-    expect(find.text('Black Berry'), findsOneWidget);
+    expect(find.text('Solo Espresso'), findsOneWidget);
     expect(find.text(AppStrings.cartEmptyTitle), findsNothing);
     await t.enterText(
       find
@@ -183,7 +185,7 @@ void main() {
     await t.tap(find.text(AppStrings.reorderCaps));
     await t.pump(const Duration(seconds: 1));
     await t.pumpAndSettle();
-    expect(find.text('Black Berry'), findsWidgets);
+    expect(find.text('Solo Espresso'), findsWidgets);
     await t.pump(const Duration(seconds: 6));
 
     // Profile → log out (sheet + confirm)
@@ -222,6 +224,24 @@ void main() {
       await _signIn(t, '12345678');
       await _verify(t, '1111');
       await _createAccount(t);
+      // Ad carousel: swipe to the next banner, CTA opens the menu
+      expect(find.text('ICED SEASON'), findsOneWidget);
+      await t.drag(find.text('ICED SEASON'), const Offset(-250, 0));
+      await t.pumpAndSettle();
+      expect(find.text('FRESH BREWS'), findsOneWidget);
+      expect(t.takeException(), isNull);
+      // Menu: category tile → items, tile again → Brewing Products
+      await t.tap(find.text(AppStrings.catCold));
+      await t.pumpAndSettle();
+      expect(find.text('18 items'), findsOneWidget);
+      expect(t.takeException(), isNull);
+      await t.tap(find.text(AppStrings.catCold));
+      await t.pumpAndSettle();
+      expect(find.text('11 items'), findsOneWidget);
+      expect(find.text('Manual Coffee Grinder'), findsOneWidget);
+      expect(t.takeException(), isNull);
+      await t.tap(find.byType(AppBackButton).last);
+      await t.pumpAndSettle();
       for (final tab in [AppStrings.navBranches, AppStrings.navCart]) {
         await t.tap(find.text(tab));
         await t.pumpAndSettle();

@@ -16,6 +16,7 @@ import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/pressable_scale.dart';
 import '../../auth/application/session_controller.dart';
 import '../../branches/application/branches_controller.dart';
+import '../../menu/application/menu_controller.dart';
 import '../../cart/application/cart_controller.dart';
 import '../../orders/application/orders_controller.dart';
 import '../../shell/application/shell_controller.dart';
@@ -32,6 +33,9 @@ class ProfileTab extends ConsumerWidget {
     ref.read(ordersProvider.notifier).clear();
     ref.invalidate(selectedCafeProvider);
     ref.invalidate(favouritesProvider);
+    ref.invalidate(menuCategoryProvider);
+    ref.invalidate(menuQueryProvider);
+    ref.invalidate(menuSortProvider);
     ref.read(shellIndexProvider.notifier).select(ShellTab.home);
     ref.read(sessionProvider.notifier).signOut();
   }

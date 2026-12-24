@@ -1,10 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../constants/app_assets.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_durations.dart';
 import '../theme/app_typography.dart';
-import 'app_svg.dart';
 import 'pressable_scale.dart';
 
 /// − 1 + stepper. Decrease is disabled at [min].
@@ -28,12 +26,12 @@ class QuantityStepper extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         _Btn(
-          AppAssets.minusSmall,
+          Icons.remove_rounded,
           'Decrease',
           value > min ? () => onChanged(value - 1) : null,
         ),
         SizedBox(
-          width: 36,
+          width: 32,
           child: AnimatedSwitcher(
             duration: AppDurations.fast,
             transitionBuilder: (c, a) => ScaleTransition(
@@ -49,7 +47,7 @@ class QuantityStepper extends StatelessWidget {
           ),
         ),
         _Btn(
-          AppAssets.plusSmall,
+          Icons.add_rounded,
           'Increase',
           value < max ? () => onChanged(value + 1) : null,
         ),
@@ -60,7 +58,8 @@ class QuantityStepper extends StatelessWidget {
 
 class _Btn extends StatelessWidget {
   const _Btn(this.icon, this.label, this.onTap);
-  final String icon, label;
+  final IconData icon;
+  final String label;
   final VoidCallback? onTap;
 
   @override
@@ -79,7 +78,7 @@ class _Btn extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: AppColors.orange),
           ),
-          child: AppSvg(icon, width: 16, height: 16),
+          child: Icon(icon, size: 14, color: AppColors.orange),
         ),
       ),
     );

@@ -12,6 +12,7 @@ import '../../cart/application/cart_controller.dart';
 import '../application/home_controller.dart';
 import '../domain/product.dart';
 import 'widgets/home_header.dart';
+import 'widgets/ad_carousel.dart';
 import 'widgets/home_tabs.dart';
 import 'widgets/product_card.dart';
 import 'widgets/promo_banner.dart';
@@ -38,10 +39,12 @@ class HomeScreen extends ConsumerWidget {
             child: Column(
               children: [
                 const HomeHeader(),
+                const SizedBox(height: 20),
+                const FadeSlideIn(child: AdCarousel()),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
                     AppSpacing.l,
-                    20,
+                    22,
                     AppSpacing.l,
                     0,
                   ),
@@ -129,15 +132,17 @@ class _ProductRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Extra vertical room so the card shadow isn't clipped by the list.
     return SizedBox(
-      height: ProductCard.height,
+      height: ProductCard.height + 32,
       child: AnimatedSwitcher(
         duration: AppDurations.normal,
         switchInCurve: AppCurves.standard,
         child: ListView.separated(
           key: ValueKey(products.first.id),
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.l),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.l, 8, AppSpacing.l, 24),
+          clipBehavior: Clip.none,
           physics: const BouncingScrollPhysics(),
           itemCount: products.length,
           separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.m),

@@ -5,6 +5,7 @@ import '../constants/app_colors.dart';
 import '../constants/app_dimens.dart';
 import '../constants/app_durations.dart';
 import '../theme/app_typography.dart';
+import '../constants/app_shadows.dart';
 
 /// Labelled text field with animated focus/error states and optional prefix.
 class AppTextField extends StatefulWidget {
@@ -84,13 +85,7 @@ class _AppTextFieldState extends State<AppTextField> {
               color: borderColor,
               width: focused || hasError ? 1.5 : 1,
             ),
-            boxShadow: const [
-              BoxShadow(
-                color: AppColors.shadowField,
-                offset: Offset(0, 3),
-                blurRadius: 10,
-              ),
-            ],
+            boxShadow: AppShadows.field,
           ),
           child: Row(
             children: [

@@ -6,6 +6,7 @@ import '../constants/app_durations.dart';
 import '../theme/app_typography.dart';
 import 'app_loader.dart';
 import 'pressable_scale.dart';
+import '../constants/app_shadows.dart';
 
 /// Primary pill button (orange gradient). Pressed = 15% black overlay,
 /// disabled = 30% orange over sand, [isLoading] swaps the label for a loader.
@@ -50,15 +51,7 @@ class AppButton extends StatelessWidget {
                 : null,
             borderRadius: BorderRadius.circular(AppRadius.pill),
             border: Border.all(color: AppColors.buttonBorder),
-            boxShadow: disabled
-                ? const []
-                : const [
-                    BoxShadow(
-                      color: AppColors.shadowButton,
-                      offset: Offset(0, 8),
-                      blurRadius: 10,
-                    ),
-                  ],
+            boxShadow: disabled ? const <BoxShadow>[] : AppShadows.accent,
           ),
           foregroundDecoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppRadius.pill),

@@ -8,10 +8,12 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/app_svg.dart';
-import '../../../../core/widgets/cropped_image.dart';
 import '../../../../core/widgets/pressable_scale.dart';
 import '../../../branches/application/branches_controller.dart';
+import '../../../menu/application/menu_controller.dart';
+import '../../../shell/application/shell_controller.dart';
 import '../../application/home_controller.dart';
+import 'category_tiles.dart';
 
 /// Green header band: branch, tier, notifications, search + pickup, categories.
 class HomeHeader extends StatelessWidget {
@@ -34,7 +36,7 @@ class HomeHeader extends StatelessWidget {
               SizedBox(height: 14),
               _SearchRow(),
               SizedBox(height: 14),
-              _CategoryTiles(),
+              _HomeCategoryTiles(),
             ],
           ),
         ),
@@ -240,125 +242,16 @@ class _PickupToggle extends ConsumerWidget {
   }
 }
 
-class _CategoryTiles extends StatelessWidget {
-  const _CategoryTiles();
+class _HomeCategoryTiles extends ConsumerWidget {
+  const _HomeCategoryTiles();
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: _CategoryTile(
-            label: AppStrings.catBakery,
-            fill: AppColors.glass14,
-            border: AppColors.glassBorderStrong,
-            inset: const EdgeInsets.fromLTRB(9.6, 14.8, 9.6, 14.8),
-            child: Image.asset(
-              AppAssets.catBakery,
-              fit: BoxFit.contain,
-              alignment: Alignment.bottomCenter,
-              cacheWidth: 160,
-              excludeFromSemantics: true,
-            ),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: _CategoryTile(
-            label: AppStrings.catCold,
-            fill: AppColors.glass08,
-            border: AppColors.glassBorderSoft,
-            inset: const EdgeInsets.fromLTRB(15.48, 9.6, 15.48, 9.6),
-            child: const CroppedImage(
-              AppAssets.cupCold,
-              crop: ImageCrop(
-                width: 586.49,
-                height: 235.94,
-                left: -223.9,
-                top: -67.54,
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: _CategoryTile(
-            label: AppStrings.catHot,
-            fill: AppColors.glass08,
-            border: AppColors.glassBorderSoft,
-            inset: const EdgeInsets.fromLTRB(16.16, 9.6, 16.16, 9.6),
-            child: const CroppedImage(
-              AppAssets.cupHot,
-              crop: ImageCrop(
-                width: 627.96,
-                height: 286.2,
-                left: -265.59,
-                top: -119.94,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _CategoryTile extends StatelessWidget {
-  const _CategoryTile({
-    required this.label,
-    required this.fill,
-    required this.border,
-    required this.child,
-    required this.inset,
-  });
-
-  final String label;
-  final Color fill, border;
-  final Widget child;
-  final EdgeInsets inset;
-
-  @override
-  Widget build(BuildContext context) {
-    return PressableScale(
-      onTap: () =>
-          AppSnackbar.show(context, '$label · ${AppStrings.comingSoon}'),
-      semanticLabel: label,
-      builder: (_, _) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-        decoration: BoxDecoration(
-          color: fill,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: border),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 60.8,
-              height: 60.8,
-              decoration: BoxDecoration(
-                color: const Color(0x0AFFFFFF),
-                borderRadius: BorderRadius.circular(22.4),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x1A59331A),
-                    offset: Offset(0, 3.2),
-                    blurRadius: 9.6,
-                  ),
-                ],
-              ),
-              child: Padding(padding: inset, child: child),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.body13,
-            ),
-          ],
-        ),
-      ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    return CategoryTiles(
+      onSelect: (c) {
+        ref.read(menuCategoryProvider.notifier).select(c);
+        ref.read(shellIndexProvider.notifier).select(ShellTab.menu);
+      },
     );
   }
 }

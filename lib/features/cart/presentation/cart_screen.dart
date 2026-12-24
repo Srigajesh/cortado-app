@@ -141,72 +141,104 @@ class _CartScreenState extends ConsumerState<CartScreen> {
 
   Widget _content(CartState cart) {
     final ctrl = ref.read(cartProvider.notifier);
+    const gap = SizedBox(height: AppSpacing.xl);
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.l),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.l,
+        AppSpacing.xl,
+        AppSpacing.l,
+        AppSpacing.xl,
+      ),
       children: [
-        Text(AppStrings.items, style: AppTypography.h2Semi20),
-        const SizedBox(height: AppSpacing.m),
-        for (final l in cart.lines) ...[
-          CartItemCard(
-            key: ValueKey(l.id),
-            line: l,
-            onQty: (q) => ctrl.setQty(l.id, q),
-            onRemove: () => _remove(l),
+        _Section(
+          AppStrings.items,
+          Column(
+            children: [
+              for (final (i, l) in cart.lines.indexed) ...[
+                if (i > 0) const SizedBox(height: AppSpacing.m),
+                CartItemCard(
+                  key: ValueKey(l.id),
+                  line: l,
+                  onQty: (q) => ctrl.setQty(l.id, q),
+                  onRemove: () => _remove(l),
+                ),
+              ],
+            ],
           ),
-          const SizedBox(height: AppSpacing.m),
-        ],
-        const SizedBox(height: AppSpacing.s),
+        ),
+        gap,
         AppTextField(
           label: AppStrings.notes,
           hint: AppStrings.notesHint,
           controller: _note,
           onChanged: ctrl.setNote,
         ),
-        const SizedBox(height: AppSpacing.l),
-        Text(AppStrings.orderType, style: AppTypography.h2Semi20),
-        const SizedBox(height: AppSpacing.m),
-        PressableScale(
-          onTap: _pickType,
-          scale: 0.98,
-          semanticLabel: AppStrings.orderType,
-          builder: (_, _) => AppCard(
-            soft: true,
-            child: Row(
-              children: [
-                const AppSvg(AppAssets.bag, width: 24, height: 24),
-                const SizedBox(width: AppSpacing.m),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(cart.orderType.title, style: AppTypography.h4),
-                      const SizedBox(height: 2),
-                      Text(
-                        cart.orderType.subtitle,
-                        style: AppTypography.caption.copyWith(
-                          color: AppColors.textSecondary,
+        gap,
+        _Section(
+          AppStrings.orderType,
+          PressableScale(
+            onTap: _pickType,
+            scale: 0.98,
+            semanticLabel: AppStrings.orderType,
+            builder: (_, _) => AppCard(
+              soft: true,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              child: Row(
+                children: [
+                  const AppSvg(AppAssets.bag, width: 24, height: 24),
+                  const SizedBox(width: AppSpacing.m),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(cart.orderType.title, style: AppTypography.h4),
+                        const SizedBox(height: 2),
+                        Text(
+                          cart.orderType.subtitle,
+                          style: AppTypography.caption.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-                const AppSvg(AppAssets.listChevron, width: 20, height: 20),
-              ],
+                  const SizedBox(width: AppSpacing.s),
+                  const AppSvg(AppAssets.listChevron, width: 20, height: 20),
+                ],
+              ),
             ),
           ),
         ),
-        const SizedBox(height: AppSpacing.l),
+        gap,
         _PromoCard(
           controller: _promo,
           applied: cart.promoCode,
           onApply: _applyPromo,
           onClear: ctrl.clearPromo,
         ),
-        const SizedBox(height: AppSpacing.l),
+        gap,
         OrderSummary(cart: cart),
-        const SizedBox(height: AppSpacing.l),
+        gap,
         PaymentSection(cvv: _cvv, cvvError: _cvvError),
-        const SizedBox(height: AppSpacing.l),
+      ],
+    );
+  }
+}
+
+/// Section title (20/600) with a consistent 12px gap above its content.
+class _Section extends StatelessWidget {
+  const _Section(this.title, this.child);
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: AppTypography.h2Semi20),
+        const SizedBox(height: AppSpacing.m),
+        child,
       ],
     );
   }
@@ -227,6 +259,7 @@ class _PromoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppCard(
       soft: true,
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -240,44 +273,87 @@ class _PromoCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.m),
-          if (applied != null)
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    '$applied · ${AppStrings.promoApplied}',
-                    style: AppTypography.label.copyWith(color: AppColors.green),
+          // One 48px pill: input on the left, Apply button inset on the right.
+          AnimatedSwitcher(
+            duration: AppDurations.normal,
+            child: applied != null
+                ? Container(
+                    key: const ValueKey('applied'),
+                    height: 48,
+                    padding: const EdgeInsets.only(left: 16, right: 4),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE7ECEA),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.check_circle_rounded,
+                          size: 20,
+                          color: AppColors.green,
+                        ),
+                        const SizedBox(width: AppSpacing.s),
+                        Expanded(
+                          child: Text(
+                            applied!,
+                            style: AppTypography.label.copyWith(
+                              color: AppColors.green,
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: onClear,
+                          child: Text(
+                            AppStrings.remove,
+                            style: AppTypography.labelSmall.copyWith(
+                              color: AppColors.orange,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : Container(
+                    key: const ValueKey('input'),
+                    height: 48,
+                    padding: const EdgeInsets.only(left: 16, right: 4),
+                    decoration: BoxDecoration(
+                      color: AppColors.fieldFill,
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      border: Border.all(color: AppColors.fieldBorder),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: controller,
+                            textCapitalization: TextCapitalization.characters,
+                            textInputAction: TextInputAction.done,
+                            onSubmitted: (_) => onApply(),
+                            style: AppTypography.bodyLarge,
+                            decoration: InputDecoration(
+                              isCollapsed: true,
+                              border: InputBorder.none,
+                              hintText: AppStrings.promoHint,
+                              hintStyle: AppTypography.bodyLarge.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.s),
+                        SizedBox(
+                          width: 88,
+                          child: AppButton(
+                            label: AppStrings.apply,
+                            compact: true,
+                            onPressed: onApply,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                TextButton(
-                  onPressed: onClear,
-                  child: const Text(AppStrings.remove),
-                ),
-              ],
-            )
-          else
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Expanded(
-                  child: AppTextField(
-                    label: AppStrings.promoHint,
-                    controller: controller,
-                    textInputAction: TextInputAction.done,
-                    onSubmitted: (_) => onApply(),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.m),
-                SizedBox(
-                  width: 96,
-                  child: AppButton(
-                    label: AppStrings.apply,
-                    compact: true,
-                    onPressed: onApply,
-                  ),
-                ),
-              ],
-            ),
+          ),
         ],
       ),
     );

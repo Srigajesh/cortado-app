@@ -2,9 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../constants/app_colors.dart';
 
-/// Type scale (Open Sans). Use via `AppTypography.*` or `Theme.of(context).textTheme`.
+/// Type scale — Lemon Milk (primary) + Open Sans (secondary). Use via `AppTypography.*` or `Theme.of(context).textTheme`.
 abstract final class AppTypography {
   static const String family = 'OpenSans';
+
+  /// Primary face (Lemon Milk): headlines, prices, buttons, titles.
+  /// Open Sans is the secondary face for body copy.
+  static const String displayFamily = 'LemonMilk';
 
   static TextStyle _s(double size, double height, FontWeight w, Color c) =>
       TextStyle(
@@ -16,17 +20,43 @@ abstract final class AppTypography {
         letterSpacing: 0,
       );
 
-  static final TextStyle h1 = _s(
-    28,
-    32,
-    FontWeight.w600,
-    AppColors.textPrimary,
+  static TextStyle _d(
+    double size,
+    double height,
+    FontWeight w,
+    Color c, [
+    double spacing = 0,
+  ]) => TextStyle(
+    fontFamily: displayFamily,
+    fontSize: size,
+    height: height / size,
+    fontWeight: w,
+    color: c,
+    letterSpacing: spacing,
   );
-  static final TextStyle h2 = _s(
-    24,
-    32,
-    FontWeight.w600,
+
+  /// Hero headline (onboarding overlay). Pass UPPERCASE.
+  static final TextStyle displayXL = _d(
+    36,
+    38,
+    FontWeight.w700,
+    AppColors.white,
+    0.4,
+  );
+
+  static final TextStyle h1 = _d(
+    22,
+    30,
+    FontWeight.w500,
     AppColors.textPrimary,
+    0.2,
+  );
+  static final TextStyle h2 = _d(
+    19,
+    28,
+    FontWeight.w500,
+    AppColors.textPrimary,
+    0.2,
   );
   static final TextStyle bodyLarge = _s(
     16,
@@ -52,7 +82,13 @@ abstract final class AppTypography {
     FontWeight.w400,
     AppColors.textBody,
   );
-  static final TextStyle button = _s(16, 22, FontWeight.w600, AppColors.white);
+  static final TextStyle button = _d(
+    13,
+    20,
+    FontWeight.w500,
+    AppColors.white,
+    0.6,
+  );
   static final TextStyle buttonSocial = _s(
     15,
     20,
@@ -60,7 +96,13 @@ abstract final class AppTypography {
     AppColors.textDark,
   );
   static final TextStyle link = _s(14, 19, FontWeight.w600, AppColors.orange);
-  static final TextStyle h3Bold = _s(22, 28, FontWeight.w700, AppColors.white);
+  static final TextStyle h3Bold = _d(
+    17,
+    24,
+    FontWeight.w700,
+    AppColors.white,
+    0.2,
+  );
   static final TextStyle label = _s(
     14,
     20,
@@ -81,37 +123,40 @@ abstract final class AppTypography {
     AppColors.textSecondary,
   );
 
-  /// Display face. "Lemon Milk" is not bundled yet, so this approximates it
-  /// with letter-spaced semibold Open Sans — pass UPPERCASE strings.
-  static final TextStyle display16 = _s(
-    16,
-    24,
-    FontWeight.w600,
-    AppColors.textPrimary,
-  ).copyWith(letterSpacing: 0.6);
-  static final TextStyle display18 = _s(
-    18,
-    24,
-    FontWeight.w600,
-    AppColors.textPrimary,
-  ).copyWith(letterSpacing: 0.6);
-  static final TextStyle h2Semi20 = _s(
+  static final TextStyle display16 = _d(
+    13,
     20,
-    28,
-    FontWeight.w600,
-    AppColors.textPrimary,
-  );
-  static final TextStyle h4 = _s(
-    16,
-    22,
-    FontWeight.w600,
-    AppColors.textPrimary,
-  );
-  static final TextStyle priceLarge = _s(
-    22,
-    28,
     FontWeight.w700,
     AppColors.textPrimary,
+    0.8,
+  );
+  static final TextStyle display18 = _d(
+    15,
+    22,
+    FontWeight.w700,
+    AppColors.textPrimary,
+    0.8,
+  );
+  static final TextStyle h2Semi20 = _d(
+    15,
+    22,
+    FontWeight.w500,
+    AppColors.textPrimary,
+    0.3,
+  );
+  static final TextStyle h4 = _d(
+    13,
+    20,
+    FontWeight.w500,
+    AppColors.textPrimary,
+    0.2,
+  );
+  static final TextStyle priceLarge = _d(
+    17,
+    24,
+    FontWeight.w700,
+    AppColors.textPrimary,
+    0.2,
   );
   static final TextStyle labelSmall = _s(
     12,

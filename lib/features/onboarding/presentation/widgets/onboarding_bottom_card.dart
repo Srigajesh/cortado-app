@@ -3,15 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
-import '../../../../core/constants/app_durations.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_svg.dart';
-import '../../../../core/widgets/fade_slide_in.dart';
 import '../../../../core/widgets/pressable_scale.dart';
-import 'value_prop_row.dart';
+import '../../../../core/constants/app_shadows.dart';
 
+/// White welcome sheet: title, one-line pitch, CTA and sign-in link.
 class OnboardingBottomCard extends StatelessWidget {
   const OnboardingBottomCard({
     super.key,
@@ -29,47 +28,32 @@ class OnboardingBottomCard extends StatelessWidget {
       decoration: const BoxDecoration(
         color: AppColors.white,
         borderRadius: AppRadius.sheetTop,
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadowSheet,
-            offset: Offset(0, -8),
-            blurRadius: 24,
-          ),
-        ],
+        boxShadow: AppShadows.sheetTop,
       ),
       child: Padding(
         padding: EdgeInsets.fromLTRB(
           AppSpacing.xl,
-          AppSpacing.xxl,
+          28,
           AppSpacing.xl,
-          28 + bottomInset * 0.5,
+          24 + bottomInset * 0.5,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
+              AppStrings.onboardingTitle,
+              textAlign: TextAlign.center,
+              style: AppTypography.h2.copyWith(fontSize: 28, height: 1.2),
+            ),
+            const SizedBox(height: AppSpacing.s),
+            Text(
               AppStrings.onboardingHeadline,
               textAlign: TextAlign.center,
-              style: AppTypography.h2,
+              style: AppTypography.bodyLarge.copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
-            const SizedBox(height: AppSpacing.xl - 4),
-            Column(
-              children: [
-                for (final (i, t) in AppStrings.onboardingValueProps.indexed)
-                  FadeSlideIn(
-                    delay: AppDurations.stagger * (i + 1),
-                    offset: const Offset(-0.06, 0),
-                    child: Padding(
-                      padding: EdgeInsets.only(top: i == 0 ? 0 : AppSpacing.m),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: ValuePropRow(t),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.xl - 4),
+            const SizedBox(height: AppSpacing.xl),
             AppButton(
               label: AppStrings.getStarted,
               onPressed: onGetStarted,
@@ -79,7 +63,7 @@ class OnboardingBottomCard extends StatelessWidget {
                 height: AppSizes.icon,
               ),
             ),
-            const SizedBox(height: AppSpacing.xl - 4),
+            const SizedBox(height: AppSpacing.l),
             PressableScale(
               onTap: onSignIn,
               scale: 0.96,

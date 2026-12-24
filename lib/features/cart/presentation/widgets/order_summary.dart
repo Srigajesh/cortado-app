@@ -45,7 +45,7 @@ class OrderSummary extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.m),
         Container(
-          padding: const EdgeInsets.all(AppSpacing.m),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
             color: AppColors.divider,
             borderRadius: BorderRadius.circular(16),
@@ -53,7 +53,7 @@ class OrderSummary extends StatelessWidget {
           child: Row(
             children: [
               Image.asset(AppAssets.coin, width: 24, height: 24),
-              const SizedBox(width: AppSpacing.s),
+              const SizedBox(width: AppSpacing.m),
               Expanded(
                 child: Text(
                   AppStrings.earningPoints(cart.points),

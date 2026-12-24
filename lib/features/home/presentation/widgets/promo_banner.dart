@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/cropped_image.dart';
 import '../../../../core/widgets/pressable_scale.dart';
 import '../../application/home_controller.dart';
+import '../../../../core/constants/app_shadows.dart';
 
 class PromoBanner extends ConsumerWidget {
   const PromoBanner({super.key});
@@ -30,14 +31,7 @@ class PromoBanner extends ConsumerWidget {
           colors: [Color(0xFFE58A57), Color(0xFFA34A29)],
           stops: [0, 0.714],
         ),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x4DB05433),
-            offset: Offset(0, 10),
-            blurRadius: 24,
-            spreadRadius: -4,
-          ),
-        ],
+        boxShadow: AppShadows.accent,
       ),
       child: Stack(
         children: [

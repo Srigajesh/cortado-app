@@ -11,23 +11,11 @@ class CartController extends Notifier<CartState> {
   CartState build() => const CartState();
 
   void addProduct(Product p) => addLine(
-    CartLine(
-      id: p.id,
-      name: p.name,
-      unitPrice: p.price,
-      image: p.image,
-      crop: p.crop,
-    ),
+    CartLine(id: p.id, name: p.name, unitPrice: p.price, image: p.image),
   );
 
   void addReorder(ReorderItem r) => addLine(
-    CartLine(
-      id: r.id,
-      name: r.name,
-      unitPrice: r.total,
-      image: r.image,
-      crop: r.crop,
-    ),
+    CartLine(id: r.id, name: r.name, unitPrice: r.total, image: r.image),
   );
 
   /// Adds a line, merging quantities when the item is already in the cart.

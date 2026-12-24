@@ -5,14 +5,23 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_svg.dart';
-import '../../../../core/widgets/cropped_image.dart';
 import '../../../../core/widgets/pressable_scale.dart';
 import '../../domain/product.dart';
+import '../../../../core/constants/app_shadows.dart';
 
 class ProductCard extends StatelessWidget {
-  const ProductCard({super.key, required this.product, required this.onAdd});
+  const ProductCard({
+    super.key,
+    required this.product,
+    required this.onAdd,
+    this.fluid = false,
+  });
   final Product product;
   final VoidCallback onAdd;
+
+  /// Grid mode: width/height come from the parent (2-up grid rows) instead of
+  /// the fixed carousel size.
+  final bool fluid;
 
   static const double width = 170;
   static const double height = 258;
@@ -20,20 +29,14 @@ class ProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: width,
-      height: height,
+      width: fluid ? null : width,
+      height: fluid ? null : height,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: AppColors.cardFill,
         borderRadius: BorderRadius.circular(28),
         border: Border.all(color: AppColors.white, width: 1.5),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.cardShadow,
-            offset: Offset(0, 6),
-            blurRadius: 10,
-          ),
-        ],
+        boxShadow: AppShadows.card,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,9 +48,10 @@ class ProductCard extends StatelessWidget {
               width: double.infinity,
               child: ColoredBox(
                 color: AppColors.divider,
-                child: CroppedImage(
+                child: Image.asset(
                   product.image,
-                  crop: product.crop,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.center,
                   cacheWidth: 600,
                 ),
               ),
@@ -66,17 +70,19 @@ class ProductCard extends StatelessWidget {
                     children: [
                       Text(
                         product.name,
-                        maxLines: 1,
+                        maxLines: fluid ? 2 : 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTypography.label,
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        product.subtitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.caption,
-                      ),
+                      if (product.subtitle.isNotEmpty) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          product.subtitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.caption,
+                        ),
+                      ],
                     ],
                   ),
                   Row(

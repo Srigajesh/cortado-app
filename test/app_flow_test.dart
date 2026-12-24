@@ -1,6 +1,8 @@
 import 'package:cortado_app/app/app.dart';
 import 'package:cortado_app/core/constants/app_strings.dart';
 import 'package:cortado_app/core/widgets/pressable_scale.dart';
+import 'package:cortado_app/features/cart/presentation/cart_screen.dart';
+import 'package:cortado_app/features/profile/presentation/profile_tab.dart';
 import 'package:cortado_app/features/home/presentation/widgets/product_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +27,24 @@ Future<void> _signIn(WidgetTester t, String phone) async {
 
 Future<void> _verify(WidgetTester t, String code) async {
   await t.enterText(find.byType(TextField), code);
+  await t.pump(const Duration(seconds: 1));
+  await t.pumpAndSettle();
+}
+
+Future<void> _createAccount(WidgetTester t) async {
+  await t.enterText(find.byType(TextField), 'Zayn Ahmed');
+  await t.ensureVisible(find.text(AppStrings.selectGender));
+  await t.tap(find.text(AppStrings.selectGender));
+  await t.pumpAndSettle();
+  await t.tap(find.text('Female').last);
+  await t.pumpAndSettle();
+  await t.ensureVisible(find.text(AppStrings.dobHint));
+  await t.tap(find.text(AppStrings.dobHint));
+  await t.pumpAndSettle();
+  await t.tap(find.text('OK'));
+  await t.pumpAndSettle();
+  await t.ensureVisible(find.text(AppStrings.createAccount));
+  await t.tap(find.text(AppStrings.createAccount));
   await t.pump(const Duration(seconds: 1));
   await t.pumpAndSettle();
 }
@@ -90,7 +110,7 @@ void main() {
     await t.pumpAndSettle();
 
     // Home
-    expect(find.text(AppStrings.branchName), findsOneWidget);
+    expect(find.text('Seef Branch'), findsOneWidget);
     expect(find.text('Ice Spanish'), findsOneWidget);
     await t.tap(find.text(AppStrings.quickReorder));
     await t.pumpAndSettle();
@@ -107,11 +127,76 @@ void main() {
     await t.pump(const Duration(seconds: 5));
     await t.pumpAndSettle();
 
-    // Profile → sign out
+    // Home header follows the selected café
+    await t.tap(find.text(AppStrings.navBranches));
+    await t.pumpAndSettle();
+    expect(find.text('CORTADO - ASKAR'), findsOneWidget);
+    await t.tap(find.text('CORTADO - ASKAR'));
+    await t.pumpAndSettle();
+    await t.tap(find.text(AppStrings.navHome));
+    await t.pumpAndSettle();
+    expect(find.text('Askar Branch'), findsOneWidget);
+
+    // Cart → promo → checkout → Orders
+    await t.tap(find.text(AppStrings.navCart));
+    await t.pumpAndSettle();
+    expect(find.text('Black Berry'), findsOneWidget);
+    expect(find.text(AppStrings.cartEmptyTitle), findsNothing);
+    await t.enterText(
+      find
+          .descendant(
+            of: find.byType(CartScreen),
+            matching: find.byType(TextField),
+          )
+          .at(1),
+      'BADCODE',
+    );
+    await t.drag(find.byType(CartScreen), const Offset(0, -400));
+    await t.pumpAndSettle();
+    await t.pumpAndSettle();
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 5));
+    await t.pumpAndSettle();
+    await t.tap(find.text(AppStrings.apply));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.text(AppStrings.promoInvalid), findsOneWidget);
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 5));
+    await t.pumpAndSettle();
+    await t.tap(find.text(AppStrings.proceedCheckout));
+    await t.pump(const Duration(seconds: 1));
+    await t.pumpAndSettle();
+    expect(find.text(AppStrings.myOrders.toUpperCase()), findsOneWidget);
+    expect(find.text(AppStrings.statusPending), findsOneWidget);
+    expect(find.text('#162432'), findsOneWidget);
+
+    // Cancel the pending order
+    await t.pump(const Duration(seconds: 6));
+    await t.tap(find.text(AppStrings.cancel));
+    await t.pumpAndSettle();
+    await t.tap(find.text(AppStrings.cancelOrderYes));
+    await t.pumpAndSettle();
+    expect(find.text(AppStrings.statusCancelled), findsOneWidget);
+    expect(find.text(AppStrings.reorderCaps), findsOneWidget);
+
+    // Re-order refills the cart
+    await t.tap(find.text(AppStrings.reorderCaps));
+    await t.pump(const Duration(seconds: 1));
+    await t.pumpAndSettle();
+    expect(find.text('Black Berry'), findsWidgets);
+    await t.pump(const Duration(seconds: 6));
+
+    // Profile → log out (sheet + confirm)
     await t.tap(find.text(AppStrings.navProfile));
     await t.pumpAndSettle();
-    expect(find.text('Zayn Ahmed'), findsOneWidget);
-    await t.tap(find.text(AppStrings.signOut));
+    expect(find.text('ZAYN AHMED'), findsOneWidget);
+    await t.drag(find.byType(ProfileTab), const Offset(0, -400));
+    await t.pumpAndSettle();
+    await t.tap(find.text(AppStrings.logoutDelete));
+    await t.pumpAndSettle();
+    await t.tap(find.text(AppStrings.logOut));
+    await t.pumpAndSettle();
+    await t.tap(find.text(AppStrings.logOut).last);
     await t.pumpAndSettle();
     expect(find.text(AppStrings.onboardingHeadline), findsOneWidget);
 
@@ -120,7 +205,7 @@ void main() {
     await t.pumpAndSettle();
     await _signIn(t, '12345678');
     await _verify(t, '1111');
-    expect(find.text(AppStrings.branchName), findsOneWidget);
+    expect(find.text('Seef Branch'), findsOneWidget);
 
     // Unmount so autoDispose providers (promo countdown) cancel their timers.
     await t.pumpWidget(const SizedBox());
@@ -128,6 +213,40 @@ void main() {
   });
 
   for (final size in const [Size(320, 568), Size(430, 932)]) {
+    testWidgets('empty cart / empty orders / profile / branches @ $size', (
+      t,
+    ) async {
+      await _pumpApp(t, size);
+      await t.tap(find.text(AppStrings.getStarted));
+      await t.pumpAndSettle();
+      await _signIn(t, '12345678');
+      await _verify(t, '1111');
+      await _createAccount(t);
+      for (final tab in [AppStrings.navBranches, AppStrings.navCart]) {
+        await t.tap(find.text(tab));
+        await t.pumpAndSettle();
+        expect(t.takeException(), isNull, reason: tab);
+      }
+      expect(find.text(AppStrings.cartEmptyTitle), findsOneWidget);
+      await t.tap(find.text(AppStrings.addItems));
+      await t.pumpAndSettle();
+      expect(find.text('Seef Branch'), findsOneWidget);
+      await t.tap(find.text(AppStrings.navProfile));
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+      await t.drag(find.byType(ProfileTab), const Offset(0, -300));
+      await t.pumpAndSettle();
+      await t.tap(find.text(AppStrings.myOrders));
+      await t.pumpAndSettle();
+      expect(find.text(AppStrings.noOrders), findsOneWidget);
+      expect(t.takeException(), isNull);
+      await t.tap(find.text(AppStrings.orderNowButton));
+      await t.pumpAndSettle();
+      expect(find.text('Seef Branch'), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+      await t.pump();
+    });
+
     testWidgets('create account + home render without overflow @ $size', (
       t,
     ) async {

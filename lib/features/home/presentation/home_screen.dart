@@ -22,10 +22,8 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    void addToCart(String id, String name) {
-      ref.read(cartProvider.notifier).add(id);
-      AppSnackbar.show(context, AppStrings.added(name));
-    }
+    void added(String name) =>
+        AppSnackbar.show(context, AppStrings.added(name));
 
     final products = ref.watch(homeProductsProvider);
     final usual = ref.watch(usualOrderProvider);
@@ -57,7 +55,10 @@ class HomeScreen extends ConsumerWidget {
                 ),
                 _ProductRow(
                   products: products,
-                  onAdd: (p) => addToCart(p.id, p.name),
+                  onAdd: (p) {
+                    ref.read(cartProvider.notifier).addProduct(p);
+                    added(p.name);
+                  },
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
@@ -102,7 +103,10 @@ class HomeScreen extends ConsumerWidget {
                         delay: AppDurations.stagger * 2,
                         child: ReorderCard(
                           item: usual,
-                          onReorder: () => addToCart(usual.id, usual.name),
+                          onReorder: () {
+                            ref.read(cartProvider.notifier).addReorder(usual);
+                            added(usual.name);
+                          },
                         ),
                       ),
                     ],

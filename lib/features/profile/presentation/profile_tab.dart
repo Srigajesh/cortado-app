@@ -1,73 +1,161 @@
-import 'dart:io';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_dimens.dart';
 import '../../../core/constants/app_strings.dart';
+import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_typography.dart';
-import '../../../core/utils/formatters.dart';
-import '../../../core/widgets/app_background.dart';
-import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_bottom_sheet.dart';
+import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/app_dialog.dart';
+import '../../../core/widgets/app_header_scaffold.dart';
+import '../../../core/widgets/app_snackbar.dart';
+import '../../../core/widgets/app_svg.dart';
+import '../../../core/widgets/pressable_scale.dart';
 import '../../auth/application/session_controller.dart';
+import '../../branches/application/branches_controller.dart';
 import '../../cart/application/cart_controller.dart';
-import '../../shell/presentation/main_shell.dart';
+import '../../orders/application/orders_controller.dart';
+import '../../shell/application/shell_controller.dart';
+import 'widgets/profile_header_card.dart';
 
 class ProfileTab extends ConsumerWidget {
   const ProfileTab({super.key});
 
+  void _soon(BuildContext c) => AppSnackbar.show(c, AppStrings.comingSoon);
+
+  /// Clears per-user state, then ends the session (router redirects).
+  void _endSession(WidgetRef ref) {
+    ref.read(cartProvider.notifier).clear();
+    ref.read(ordersProvider.notifier).clear();
+    ref.invalidate(selectedCafeProvider);
+    ref.invalidate(favouritesProvider);
+    ref.read(shellIndexProvider.notifier).select(ShellTab.home);
+    ref.read(sessionProvider.notifier).signOut();
+  }
+
+  Future<void> _logoutOrDelete(BuildContext context, WidgetRef ref) async {
+    final choice = await AppBottomSheet.show<String>(
+      context,
+      title: AppStrings.logoutDelete,
+      child: Column(
+        children: [
+          OptionTile(
+            label: AppStrings.logOut,
+            selected: false,
+            onTap: () => Navigator.of(context).pop('logout'),
+          ),
+          OptionTile(
+            label: AppStrings.deleteAccount,
+            selected: false,
+            onTap: () => Navigator.of(context).pop('delete'),
+          ),
+        ],
+      ),
+    );
+    if (choice == null || !context.mounted) return;
+    final delete = choice == 'delete';
+    final ok = await AppDialog.confirm(
+      context,
+      title: delete ? AppStrings.deleteTitle : AppStrings.logOutTitle,
+      message: delete ? AppStrings.deleteBody : null,
+      confirmLabel: delete ? AppStrings.deleteAccount : AppStrings.logOut,
+      destructive: delete,
+    );
+    if (ok) _endSession(ref);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(sessionProvider);
-    return AppBackground(
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(height: AppSpacing.xl),
-              ClipOval(
-                child: SizedBox.square(
-                  dimension: 96,
-                  child: ColoredBox(
-                    color: AppColors.divider,
-                    child: user?.avatarPath != null
-                        ? Image.file(
-                            File(user!.avatarPath!),
-                            fit: BoxFit.cover,
-                            cacheWidth: 300,
-                          )
-                        : const Icon(
-                            Icons.person_rounded,
-                            size: 52,
-                            color: AppColors.textSecondary,
-                          ),
-                  ),
+    void soon() => _soon(context);
+    return AppHeaderScaffold(
+      title: AppStrings.myProfile,
+      showBack: false,
+      body: ListView(
+        padding: const EdgeInsets.all(AppSpacing.l),
+        children: [
+          ProfileHeaderCard(user: user, onVerify: soon),
+          const SizedBox(height: AppSpacing.l),
+          _Group([
+            _Item(AppAssets.plRewards, AppStrings.rewards, soon),
+            _Item(
+              AppAssets.plOrders,
+              AppStrings.myOrders,
+              () => context.push(AppRoutes.orders),
+            ),
+            _Item(AppAssets.plWallet, AppStrings.myWallet, soon),
+            _Item(AppAssets.plGift, AppStrings.giftCards, soon),
+          ]),
+          const SizedBox(height: AppSpacing.l),
+          _Group([
+            _Item(AppAssets.plAddress, AppStrings.manageAddress, soon),
+            _Item(AppAssets.plCars, AppStrings.manageCars, soon),
+            _Item(
+              AppAssets.plCafes,
+              AppStrings.cafeList,
+              () => ref
+                  .read(shellIndexProvider.notifier)
+                  .select(ShellTab.branches),
+            ),
+            _Item(AppAssets.plFeedback, AppStrings.feedback, soon),
+          ]),
+          const SizedBox(height: AppSpacing.l),
+          _Group([
+            _Item(AppAssets.plPrivacy, AppStrings.privacyPolicy, soon),
+            _Item(AppAssets.plContact, AppStrings.contactUs, soon),
+            _Item(AppAssets.plHelp, AppStrings.helpSupport, soon),
+            _Item(
+              AppAssets.plLogout,
+              AppStrings.logoutDelete,
+              () => _logoutOrDelete(context, ref),
+            ),
+          ]),
+        ],
+      ),
+    );
+  }
+}
+
+class _Item {
+  const _Item(this.icon, this.label, this.onTap);
+  final String icon, label;
+  final VoidCallback onTap;
+}
+
+class _Group extends StatelessWidget {
+  const _Group(this.items);
+  final List<_Item> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      soft: true,
+      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
+      child: Column(
+        children: [
+          for (final it in items)
+            PressableScale(
+              onTap: it.onTap,
+              scale: 0.98,
+              semanticLabel: it.label,
+              builder: (_, _) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                child: Row(
+                  children: [
+                    AppSvg(it.icon, width: 24, height: 24),
+                    const SizedBox(width: AppSpacing.m),
+                    Expanded(
+                      child: Text(it.label, style: AppTypography.bodyLarge),
+                    ),
+                    const AppSvg(AppAssets.listChevron, width: 20, height: 20),
+                  ],
                 ),
               ),
-              const SizedBox(height: AppSpacing.l),
-              Text(user?.fullName ?? '', style: AppTypography.h2),
-              const SizedBox(height: 4),
-              Text(
-                user == null
-                    ? ''
-                    : '${user.gender.label} · ${Formatters.date(user.dateOfBirth)}',
-                style: AppTypography.bodyLarge,
-              ),
-              const Spacer(),
-              AppButton(
-                label: AppStrings.signOut,
-                onPressed: () {
-                  ref.read(cartProvider.notifier).clear();
-                  ref.read(shellIndexProvider.notifier).select(0);
-                  ref.read(sessionProvider.notifier).signOut();
-                },
-              ),
-            ],
-          ),
-        ),
+            ),
+        ],
       ),
     );
   }

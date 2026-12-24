@@ -86,5 +86,95 @@ abstract final class AppStrings {
   static const String comingSoon = 'Coming soon';
   static const String signOut = 'Sign out';
   static String added(String name) => '$name added to cart';
+  // Header titles
+  static const String selectCafe = 'Select Cafe';
+  static const String myCart = 'My Cart';
+  static const String myOrders = 'My Orders';
+  static const String myProfile = 'My Profile';
+
+  // Branches
+  static const String cafesTitle = 'Ready to Order? Pick a Cafe';
+  static const String cafesSubtitle =
+      'Select a nearby location, Order your favourites.';
+  static String cafeSelected(String name) => '$name selected';
+  static const String favouriteAdded = 'Added to favourites';
+  static const String favouriteRemoved = 'Removed from favourites';
+
+  // Cart
+  static const String items = 'Items';
+  static const String notes = 'Notes';
+  static const String notesHint = 'Add a note for your order';
+  static const String orderType = 'Order Type';
+  static const String promoTitle = 'Apply Promo code';
+  static const String promoHint = 'Code';
+  static const String apply = 'Apply';
+  static const String remove = 'Remove';
+  static const String promoApplied = 'Promo applied';
+  static const String promoInvalid = 'That code isn’t valid';
+  static const String orderDetails = 'Order Details';
+  static const String subTotal = 'Sub Total';
+  static const String discount = 'Discount';
+  static const String tax = 'Tax (10%)';
+  static const String total = 'Total';
+  static String earningPoints(int p) => 'You Earning $p Points in this Order.';
+  static const String paymentType = 'Payment Type';
+  static const String savedCards = 'Saved Cards';
+  static const String addNewCard = 'Add New Card';
+  static const String enterCvv = 'Enter CVV';
+  static const String cvv = 'CVV';
+  static const String cvvInvalid = 'Enter the 3-digit CVV';
+  static const String proceedCheckout = 'Proceed to Checkout';
+  static const String cartEmptyTitle = 'Cart is Empty';
+  static const String emptySubtitle = 'Add Coffee and enjoy your movement.';
+  static const String addItems = 'Add Items';
+  static const String orderPlaced = 'Order placed — thank you!';
+  static String removedItem(String n) => '$n removed';
+  static const String undo = 'Undo';
+  static String wallet(String bal) => 'Wallet ($bal)';
+  static const String applePay = 'Apple Pay';
+  static const String chooseOrderType = 'Choose order type';
+
+  // Orders
+  static const String noOrders = 'No Orders available';
+  static const String orderNowButton = 'Order Now';
+  static const String trackOrder = 'Track Order';
+  static const String cancel = 'Cancel';
+  static const String rate = 'Rate';
+  static const String reorderCaps = 'Re-Order';
+  static const String statusPending = 'Pending';
+  static const String statusCompleted = 'Completed';
+  static const String statusCancelled = 'Cancelled';
+  static const String cancelOrderTitle = 'Cancel this order?';
+  static const String cancelOrderBody = 'This can’t be undone.';
+  static const String keepOrder = 'Keep order';
+  static const String cancelOrderYes = 'Cancel order';
+  static const String orderCancelled = 'Order cancelled';
+  static const String itemsAddedToCart = 'Items added to your cart';
+  static String pointsLabel(int p) => '$p Points';
+  static String itemsLabel(int n) => '${n.toString().padLeft(2, '0')} Items';
+
+  // Profile
+  static const String bronzeMember = 'Bronze Member';
+  static const String verifyTitle = 'Get Your Account Verified';
+  static const String verifySubtitle = 'Enjoy more features and build trust.';
+  static const String verifyNow = 'Verify Now';
+  static const String rewards = 'Rewards';
+  static const String myWallet = 'My Wallet';
+  static const String giftCards = 'Gift Cards';
+  static const String manageAddress = 'Manage Address';
+  static const String manageCars = 'Manage Cars';
+  static const String cafeList = 'Cafe List';
+  static const String feedback = 'Feedback';
+  static const String privacyPolicy = 'Privacy Policy';
+  static const String contactUs = 'Contact Us';
+  static const String helpSupport = 'Help & Support';
+  static const String logoutDelete = 'Logout & Delete Account';
+  static const String logOut = 'Log out';
+  static const String deleteAccount = 'Delete account';
+  static const String logOutTitle = 'Log out of Cortado?';
+  static const String deleteTitle = 'Delete your account?';
+  static const String deleteBody =
+      'Your profile and order history will be removed. This can’t be undone.';
+  static const String confirm = 'Confirm';
   static const String genericError = 'Something went wrong. Please try again.';
 }

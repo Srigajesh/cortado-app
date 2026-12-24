@@ -19,11 +19,11 @@ import '../../../core/widgets/app_snackbar.dart';
 import '../../../core/widgets/app_svg.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/fade_slide_in.dart';
+import '../../../core/widgets/sticky_action_bar.dart';
 import '../application/create_account_controller.dart';
 import '../application/session_controller.dart';
 import '../domain/auth_models.dart';
 import 'widgets/avatar_picker.dart';
-import 'widgets/sticky_action_bar.dart';
 
 class CreateAccountScreen extends ConsumerStatefulWidget {
   const CreateAccountScreen({super.key, required this.identity});

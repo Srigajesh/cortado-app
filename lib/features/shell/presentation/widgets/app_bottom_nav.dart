@@ -104,7 +104,7 @@ class _NavItem extends StatelessWidget {
       scale: 0.92,
       semanticLabel: label,
       builder: (_, _) => SizedBox(
-        width: 64,
+        width: 56,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -159,7 +159,7 @@ class _NavItem extends StatelessWidget {
             AnimatedDefaultTextStyle(
               duration: AppDurations.fast,
               style: AppTypography.nav.copyWith(color: color),
-              child: Text(label),
+              child: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
             ),
           ],
         ),

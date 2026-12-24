@@ -16,12 +16,16 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     this.trailing,
     this.isLoading = false,
+    this.compact = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final Widget? trailing;
   final bool isLoading;
+
+  /// 40px height with 14px label (inline / card actions).
+  final bool compact;
 
   bool get _enabled => onPressed != null && !isLoading;
 
@@ -35,7 +39,7 @@ class AppButton extends StatelessWidget {
         return AnimatedContainer(
           duration: AppDurations.fast,
           width: double.infinity,
-          height: AppSizes.controlLg,
+          height: compact ? 40 : AppSizes.controlLg,
           decoration: BoxDecoration(
             gradient: disabled ? null : AppColors.primaryGradient,
             color: disabled
@@ -60,7 +64,9 @@ class AppButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppRadius.pill),
             color: pressed ? const Color(0x26000000) : null,
           ),
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? AppSpacing.m : AppSpacing.xl,
+          ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(AppRadius.pill),
             child: Stack(
@@ -90,7 +96,19 @@ class AppButton extends StatelessWidget {
                           key: const ValueKey('label'),
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(label, style: AppTypography.button),
+                            Flexible(
+                              child: Text(
+                                label,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: compact
+                                    ? AppTypography.button.copyWith(
+                                        fontSize: 14,
+                                        height: 20 / 14,
+                                      )
+                                    : AppTypography.button,
+                              ),
+                            ),
                             if (trailing != null) ...[
                               const SizedBox(width: AppSpacing.s),
                               trailing!,

@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/app_svg.dart';
 import '../../../../core/widgets/cropped_image.dart';
 import '../../../../core/widgets/pressable_scale.dart';
+import '../../../branches/application/branches_controller.dart';
 import '../../application/home_controller.dart';
 
 /// Green header band: branch, tier, notifications, search + pickup, categories.
@@ -42,11 +43,12 @@ class HomeHeader extends StatelessWidget {
   }
 }
 
-class _BranchRow extends StatelessWidget {
+class _BranchRow extends ConsumerWidget {
   const _BranchRow();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final cafe = ref.watch(selectedCafeProvider);
     return Row(
       children: [
         Expanded(
@@ -54,14 +56,14 @@ class _BranchRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                AppStrings.branchName,
+                cafe.branchLabel,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTypography.h3Bold.copyWith(height: 1.2),
               ),
               const SizedBox(height: 2),
               Text(
-                AppStrings.branchAddress,
+                cafe.address,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTypography.caption.copyWith(

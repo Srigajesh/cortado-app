@@ -20,6 +20,33 @@ abstract final class Formatters {
   static String hhmmss(Duration d) =>
       '${d.inHours.toString().padLeft(2, '0')}:${(d.inMinutes % 60).toString().padLeft(2, '0')}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
 
+  static const _months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+
+  /// "29 Jan, 12:30"
+  static String orderDate(DateTime d) =>
+      '${d.day.toString().padLeft(2, '0')} ${_months[d.month - 1]}, '
+      '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+
+  /// "BHD 10.4" / "BHD 1.56" — up to 2 decimals, trailing zeros trimmed.
+  static String bhdTrim(double v) {
+    var s = v.toStringAsFixed(2);
+    if (s.endsWith('0')) s = s.substring(0, s.length - 1);
+    return 'BHD $s';
+  }
+
   static String bhd(double v, {int decimals = 1}) =>
       'BHD ${v.toStringAsFixed(decimals)}';
 }

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/constants/app_colors.dart';
-import '../../../../core/constants/app_dimens.dart';
+import '../constants/app_colors.dart';
+import '../constants/app_dimens.dart';
 
 /// Frosted bottom action area pinned above the keyboard-safe inset.
 class StickyActionBar extends StatelessWidget {

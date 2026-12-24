@@ -61,6 +61,10 @@ flutter:
     - assets/images/splash/
     - assets/images/onboarding/
     - assets/images/home/
+    - assets/images/branches/
+    - assets/images/cart/
+    - assets/images/orders/
+    - assets/images/common/
     - assets/icons/
   fonts:
     - family: OpenSans

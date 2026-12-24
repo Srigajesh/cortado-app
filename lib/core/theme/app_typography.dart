@@ -80,6 +80,45 @@ abstract final class AppTypography {
     FontWeight.w600,
     AppColors.textSecondary,
   );
+
+  /// Display face. "Lemon Milk" is not bundled yet, so this approximates it
+  /// with letter-spaced semibold Open Sans — pass UPPERCASE strings.
+  static final TextStyle display16 = _s(
+    16,
+    24,
+    FontWeight.w600,
+    AppColors.textPrimary,
+  ).copyWith(letterSpacing: 0.6);
+  static final TextStyle display18 = _s(
+    18,
+    24,
+    FontWeight.w600,
+    AppColors.textPrimary,
+  ).copyWith(letterSpacing: 0.6);
+  static final TextStyle h2Semi20 = _s(
+    20,
+    28,
+    FontWeight.w600,
+    AppColors.textPrimary,
+  );
+  static final TextStyle h4 = _s(
+    16,
+    22,
+    FontWeight.w600,
+    AppColors.textPrimary,
+  );
+  static final TextStyle priceLarge = _s(
+    22,
+    28,
+    FontWeight.w700,
+    AppColors.textPrimary,
+  );
+  static final TextStyle labelSmall = _s(
+    12,
+    16,
+    FontWeight.w600,
+    AppColors.textPrimary,
+  );
   static final TextStyle caption = _s(
     12,
     16,

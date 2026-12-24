@@ -5,4 +5,5 @@ abstract final class AppRoutes {
   static const String verifyOtp = '/verify-otp';
   static const String createAccount = '/create-account';
   static const String home = '/home';
+  static const String orders = '/orders';
 }

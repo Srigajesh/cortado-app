@@ -6,6 +6,7 @@ import '../../features/auth/application/session_controller.dart';
 import '../../features/auth/presentation/create_account_screen.dart';
 import '../../features/auth/presentation/otp_screen.dart';
 import '../../features/auth/presentation/sign_in_screen.dart';
+import '../../features/orders/presentation/orders_screen.dart';
 import '../../features/shell/presentation/main_shell.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
@@ -25,7 +26,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final signedIn = ref.read(sessionProvider) != null;
       final loc = state.matchedLocation;
       if (!signedIn && loc == AppRoutes.home) return AppRoutes.onboarding;
-      if (signedIn && loc != AppRoutes.home) return AppRoutes.home;
+      if (signedIn && loc != AppRoutes.home && loc != AppRoutes.orders) {
+        return AppRoutes.home;
+      }
+      if (!signedIn && loc == AppRoutes.orders) return AppRoutes.onboarding;
       return null;
     },
     routes: [
@@ -58,6 +62,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.home,
         pageBuilder: (c, s) => AppTransitions.fade(s, const MainShell()),
+      ),
+      GoRoute(
+        path: AppRoutes.orders,
+        pageBuilder: (c, s) => AppTransitions.slide(s, const OrdersScreen()),
       ),
     ],
   );

@@ -18,6 +18,14 @@ enum OrderType {
 
   const OrderType(this.label, this.title, this.subtitle);
   final String label, title, subtitle;
+
+  /// The café service label (see `Cafe.services`) this type needs.
+  String get service => switch (this) {
+    takeAway => 'Take-away',
+    dineIn => 'Dine-in',
+    carPickup => 'Car-pickup',
+    delivery => 'Delivery',
+  };
 }
 
 enum PayMethod { wallet, applePay, card }
@@ -39,6 +47,7 @@ class CartLine {
     required this.unitPrice,
     required this.image,
     this.qty = 1,
+    this.options = '',
   });
 
   final String id;
@@ -47,9 +56,18 @@ class CartLine {
   final String image;
   final int qty;
 
+  /// Human-readable chosen options, e.g. "Large · Oat milk".
+  final String options;
+
   double get total => unitPrice * qty;
-  CartLine withQty(int q) =>
-      CartLine(id: id, name: name, unitPrice: unitPrice, image: image, qty: q);
+  CartLine withQty(int q) => CartLine(
+    id: id,
+    name: name,
+    unitPrice: unitPrice,
+    image: image,
+    qty: q,
+    options: options,
+  );
 }
 
 class CartState {

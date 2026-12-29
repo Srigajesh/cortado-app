@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../ordering/presentation/order_context_bar.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
@@ -56,6 +57,13 @@ class MenuHeader extends StatelessWidget {
                         AppStrings.menuTitle.toUpperCase(),
                         style: AppTypography.display16.copyWith(
                           color: AppColors.white,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.m),
+                      const Expanded(
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: OrderContextBar(onDark: true),
                         ),
                       ),
                     ],

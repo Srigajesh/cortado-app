@@ -70,7 +70,7 @@ class CartController extends Notifier<CartState> {
     final order = ref
         .read(ordersProvider.notifier)
         .place(cafeName: ref.read(selectedCafeProvider).name, cart: state);
-    state = const CartState();
+    state = CartState(orderType: state.orderType);
     return order;
   }
 

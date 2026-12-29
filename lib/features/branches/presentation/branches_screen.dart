@@ -1,4 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../cart/application/cart_controller.dart';
+import '../../cart/domain/cart_models.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -50,6 +54,19 @@ class BranchesScreen extends ConsumerWidget {
                 favourite: favs.contains(c.id),
                 onTap: () {
                   ref.read(selectedCafeProvider.notifier).select(c);
+                  final type = ref.read(cartProvider).orderType;
+                  if (!c.supports(type.service)) {
+                    final alt = OrderType.values.firstWhere(
+                      (t) => c.supports(t.service),
+                      orElse: () => type,
+                    );
+                    ref.read(cartProvider.notifier).setOrderType(alt);
+                    AppSnackbar.show(
+                      context,
+                      AppStrings.switchedType(alt.label, c.branchLabel),
+                    );
+                    return;
+                  }
                   AppSnackbar.show(context, AppStrings.cafeSelected(c.name));
                 },
                 onFavourite: () {

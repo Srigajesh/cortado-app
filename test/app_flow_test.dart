@@ -73,6 +73,159 @@ void main() {
     expect(find.text(AppStrings.phoneInvalid), findsOneWidget);
   });
 
+  testWidgets('product detail options + order setup sheet', (t) async {
+    await _pumpApp(t, const Size(390, 844));
+    await t.tap(find.text(AppStrings.getStarted));
+    await t.pumpAndSettle();
+    await _signIn(t, '55512345');
+    await _verify(t, '4729');
+    await _createAccount(t);
+
+    // Order setup: Dine In isn't offered at Seef → café switches to Askar.
+    await t.tap(find.text('Seef Branch'));
+    await t.pumpAndSettle();
+    expect(find.text(AppStrings.orderSetupTitle), findsOneWidget);
+    await t.tap(find.text('Dine In'));
+    await t.pumpAndSettle();
+    expect(find.text(AppStrings.notAvailableFor('Dine In')), findsWidgets);
+    await t.tap(find.text(AppStrings.confirm));
+    await t.pumpAndSettle();
+    expect(find.text('Askar Branch'), findsOneWidget);
+
+    // Product card → detail → pick options → add
+    await t.tap(find.text('Ice Spanish'));
+    await t.pumpAndSettle();
+    expect(find.text('Size'), findsOneWidget);
+    for (final o in ['Large  +0.8', 'Oat  +0.3']) {
+      await t.ensureVisible(find.text(o));
+      await t.pump(const Duration(milliseconds: 300));
+      await t.drag(find.byType(CustomScrollView).first, const Offset(0, -120));
+      await t.pump(const Duration(milliseconds: 300));
+      await t.tap(find.text(o));
+      await t.pump(const Duration(milliseconds: 300));
+    }
+    await t.pump();
+    await t.tap(find.textContaining(AppStrings.addToCart));
+    await t.pumpAndSettle();
+    expect(find.text(AppStrings.added('Ice Spanish')), findsOneWidget);
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 5));
+    await t.pumpAndSettle();
+
+    await t.tap(find.text(AppStrings.navCart));
+    await t.pumpAndSettle();
+    expect(find.text('Large · Oat'), findsOneWidget);
+    expect(find.text('Eat at the Café'), findsOneWidget);
+
+    await t.pumpWidget(const SizedBox());
+    await t.pump();
+  });
+
+  testWidgets('inner pages: gift card, car, address, card, details', (t) async {
+    await _pumpApp(t, const Size(390, 844));
+    await t.tap(find.text(AppStrings.getStarted));
+    await t.pumpAndSettle();
+    await _signIn(t, '55598765');
+    await _verify(t, '4729');
+    await _createAccount(t);
+
+    Future<void> settleSnack() async {
+      await t.pump(const Duration(seconds: 1));
+      await t.pump(const Duration(seconds: 5));
+      await t.pumpAndSettle();
+    }
+
+    Future<void> back() async {
+      await t.tap(find.byType(AppBackButton).first);
+      await t.pumpAndSettle();
+    }
+
+    await t.tap(find.text(AppStrings.navProfile));
+    await t.pumpAndSettle();
+
+    // Gift cards: bad code, then a valid one
+    await t.tap(find.text(AppStrings.giftCards));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(TextField).first, 'NOPE');
+    await t.tap(find.text(AppStrings.redeem));
+    await t.pumpAndSettle();
+    expect(find.text(AppStrings.giftCodeInvalid), findsOneWidget);
+    await t.enterText(find.byType(TextField).first, 'gift25');
+    await t.tap(find.text(AppStrings.redeem));
+    await t.pumpAndSettle();
+    expect(find.text('BHD 25.0'), findsWidgets);
+    await settleSnack();
+    await back();
+
+    // Cars: validation, then save
+    await t.tap(find.text(AppStrings.manageCars));
+    await t.pumpAndSettle();
+    await t.tap(find.text(AppStrings.addCar));
+    await t.pumpAndSettle();
+    await t.tap(find.text(AppStrings.saveCar));
+    await t.pumpAndSettle();
+    expect(find.text(AppStrings.fieldRequired), findsNWidgets(3));
+    await t.enterText(find.byType(TextField).at(0), 'Toyota');
+    await t.enterText(find.byType(TextField).at(1), 'Camry');
+    await t.enterText(find.byType(TextField).at(2), '123456');
+    await t.tap(find.text(AppStrings.saveCar));
+    await t.pumpAndSettle();
+    expect(find.text('Toyota Camry'), findsOneWidget);
+    await settleSnack();
+    await back();
+
+    // Address: validation
+    await t.tap(find.text(AppStrings.manageAddress));
+    await t.pumpAndSettle();
+    expect(find.text('Home'), findsOneWidget);
+    await t.tap(find.text(AppStrings.addAddress));
+    await t.pumpAndSettle();
+    await t.tap(find.text(AppStrings.saveAddress));
+    await t.pumpAndSettle();
+    expect(find.text(AppStrings.fieldRequired), findsNWidgets(4));
+    await back();
+    await back();
+
+    // Add card from the cart
+    await t.tap(find.text(AppStrings.navHome));
+    await t.pumpAndSettle();
+    final add = find
+        .descendant(
+          of: find.byType(ProductCard).first,
+          matching: find.byType(PressableScale),
+        )
+        .last;
+    await t.ensureVisible(add);
+    await t.pumpAndSettle();
+    await t.tap(add);
+    await t.pump();
+    await settleSnack();
+    await t.tap(find.text(AppStrings.navCart));
+    await t.pumpAndSettle();
+    await t.scrollUntilVisible(
+      find.text('Pickup details'),
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byType(CartScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.text('Pickup details'));
+    await t.pumpAndSettle();
+    expect(find.text(AppStrings.pickupTime), findsOneWidget);
+    await t.tap(find.text('30 min'));
+    await t.pump();
+    await t.tap(find.text(AppStrings.done));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Pickup 30 min'), findsOneWidget);
+
+    await t.pumpWidget(const SizedBox());
+    await t.pump();
+  });
+
   testWidgets('sign up → home → cart → sign out → log in again', (t) async {
     await _pumpApp(t, const Size(390, 844));
     await t.tap(find.text(AppStrings.getStarted));
@@ -117,10 +270,12 @@ void main() {
     await t.tap(find.text(AppStrings.quickReorder));
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
-    final addBtn = find.descendant(
-      of: find.byType(ProductCard).first,
-      matching: find.byType(PressableScale),
-    );
+    final addBtn = find
+        .descendant(
+          of: find.byType(ProductCard).first,
+          matching: find.byType(PressableScale),
+        )
+        .last;
     await t.ensureVisible(addBtn);
     await t.pumpAndSettle();
     await t.tap(addBtn);
@@ -256,7 +411,7 @@ void main() {
       await t.tap(find.text(AppStrings.catAll));
       await t.pumpAndSettle();
       await t.pump(const Duration(milliseconds: 600));
-      expect(find.text('63 items'), findsOneWidget);
+      expect(find.text('68 items'), findsOneWidget);
       expect(t.takeException(), isNull);
       await t.tap(find.byType(AppBackButton).last);
       await t.pumpAndSettle();

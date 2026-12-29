@@ -1,5 +1,5 @@
 /// Menu section a product belongs to.
-enum ProductCategory { cold, hot, sweets, merch, beans }
+enum ProductCategory { cold, iceBox, hot, sweets, merch, beans }
 
 class Product {
   const Product({
@@ -17,6 +17,21 @@ class Product {
   final double price;
   final String image;
   final ProductCategory category;
+
+  Product copyWith({String? id}) => Product(
+    id: id ?? this.id,
+    name: name,
+    subtitle: subtitle,
+    price: price,
+    image: image,
+    category: category,
+  );
+
+  @override
+  bool operator ==(Object other) => other is Product && other.id == id;
+
+  @override
+  int get hashCode => id.hashCode;
 }
 
 /// A past order shown in "Your usual".

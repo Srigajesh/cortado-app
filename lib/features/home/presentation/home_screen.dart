@@ -1,4 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/router/app_routes.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -149,6 +153,7 @@ class _ProductRow extends StatelessWidget {
           itemBuilder: (_, i) => ProductCard(
             product: products[i],
             onAdd: () => onAdd(products[i]),
+            onTap: () => context.push(AppRoutes.product(products[i].id)),
           ),
         ),
       ),

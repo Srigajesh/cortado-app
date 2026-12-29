@@ -5,8 +5,9 @@ import '../domain/cart_models.dart';
 /// Wallet balance and saved cards (stubbed).
 final walletBalanceProvider = Provider<double>((_) => 100);
 
-final savedCardsProvider = Provider<List<SavedCard>>(
-  (_) => const [
+class SavedCards extends Notifier<List<SavedCard>> {
+  @override
+  List<SavedCard> build() => const [
     SavedCard(
       id: 'c1',
       number: '6037 9975 9598 3090',
@@ -19,5 +20,11 @@ final savedCardsProvider = Provider<List<SavedCard>>(
       holder: 'Zayn Ahmed',
       expiry: '08/29',
     ),
-  ],
+  ];
+
+  void add(SavedCard c) => state = [...state, c];
+}
+
+final savedCardsProvider = NotifierProvider<SavedCards, List<SavedCard>>(
+  SavedCards.new,
 );

@@ -1,4 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../ordering/application/order_setup_controller.dart';
+import '../../ordering/presentation/order_setup_sheet.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../branches/presentation/branches_screen.dart';
@@ -32,8 +36,13 @@ class MainShell extends ConsumerWidget {
         index: index,
         cartCount: ref.watch(cartCountProvider),
         onSelected: ref.read(shellIndexProvider.notifier).select,
-        onOrder: () =>
-            ref.read(shellIndexProvider.notifier).select(ShellTab.menu),
+        onOrder: () async {
+          final notifier = ref.read(shellIndexProvider.notifier);
+          if (!ref.read(orderSetupDoneProvider)) {
+            if (!await showOrderSetup(context)) return;
+          }
+          notifier.select(ShellTab.menu);
+        },
       ),
     );
   }

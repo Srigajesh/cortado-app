@@ -1,4 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../details/application/details_controller.dart';
+import 'widgets/order_details_card.dart';
+import '../../ordering/presentation/order_setup_sheet.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,7 +15,6 @@ import '../../../core/constants/app_strings.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/formatters.dart';
-import '../../../core/widgets/app_bottom_sheet.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_header_scaffold.dart';
@@ -72,18 +76,26 @@ class _CartScreenState extends ConsumerState<CartScreen> {
   }
 
   Future<void> _pickType() async {
-    final cart = ref.read(cartProvider);
-    final t = await AppBottomSheet.pickOne<OrderType>(
-      context,
-      title: AppStrings.chooseOrderType,
-      selected: cart.orderType,
-      options: [for (final t in OrderType.values) (t, t.label)],
-    );
-    if (t != null) ref.read(cartProvider.notifier).setOrderType(t);
+    await showOrderSetup(context);
   }
 
   void _checkout() {
     final cart = ref.read(cartProvider);
+    final missing = switch (cart.orderType) {
+      OrderType.delivery => ref.read(addressBookProvider).selectedId == null,
+      OrderType.carPickup => ref.read(garageProvider).selectedId == null,
+      _ => false,
+    };
+    if (missing) {
+      AppSnackbar.show(
+        context,
+        cart.orderType == OrderType.delivery
+            ? AppStrings.addressRequired
+            : AppStrings.carRequired,
+      );
+      context.push(detailsRouteFor(cart.orderType));
+      return;
+    }
     if (cart.pay == PayMethod.card && _cvv.text.length != 3) {
       setState(() => _cvvError = AppStrings.cvvInvalid);
       return;
@@ -152,18 +164,28 @@ class _CartScreenState extends ConsumerState<CartScreen> {
       children: [
         _Section(
           AppStrings.items,
-          Column(
-            children: [
-              for (final (i, l) in cart.lines.indexed) ...[
-                if (i > 0) const SizedBox(height: AppSpacing.m),
-                CartItemCard(
-                  key: ValueKey(l.id),
-                  line: l,
-                  onQty: (q) => ctrl.setQty(l.id, q),
-                  onRemove: () => _remove(l),
-                ),
+          AppCard(
+            soft: true,
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                for (final (i, l) in cart.lines.indexed) ...[
+                  if (i > 0)
+                    const Divider(
+                      height: 1,
+                      indent: 12,
+                      endIndent: 12,
+                      color: AppColors.divider,
+                    ),
+                  CartItemCard(
+                    key: ValueKey(l.id),
+                    line: l,
+                    onQty: (q) => ctrl.setQty(l.id, q),
+                    onRemove: () => _remove(l),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
         gap,
@@ -209,6 +231,8 @@ class _CartScreenState extends ConsumerState<CartScreen> {
             ),
           ),
         ),
+        const SizedBox(height: AppSpacing.m),
+        OrderDetailsCard(type: cart.orderType),
         gap,
         _PromoCard(
           controller: _promo,

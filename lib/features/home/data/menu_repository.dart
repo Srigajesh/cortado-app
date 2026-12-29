@@ -41,6 +41,24 @@ class FakeMenuRepository implements MenuRepository {
     category: category,
   );
 
+  // Ice boxes: take-away packs of iced coffee (photos reused from iced drinks).
+  late final _iceBoxes = [
+    for (final (slug, name, sub, price) in const [
+      ('ice_latte', 'Iced Latte Box', '4 cups · serves 4', 14.0),
+      ('cold_brew', 'Cold Brew Box', '1 L jug · serves 4', 12.0),
+      ('ice_spanish', 'Spanish Latte Box', '4 cups · serves 4', 16.0),
+      ('ice_americano', 'Americano Box', '4 cups · serves 4', 11.0),
+      ('iced_matcha', 'Matcha Box', '4 cups · serves 4', 18.0),
+    ])
+      _p(
+        slug,
+        name,
+        sub,
+        price,
+        ProductCategory.iceBox,
+      ).copyWith(id: 'box_$slug'),
+  ];
+
   // Iced drinks — (slug, display name)
   late final _iced = [
     for (final (slug, name) in const [
@@ -143,7 +161,14 @@ class FakeMenuRepository implements MenuRepository {
   List<Product> beans() => _beans;
 
   @override
-  List<Product> all() => [..._iced, ..._hot, ..._sweets, ..._merch, ..._beans];
+  List<Product> all() => [
+    ..._iced,
+    ..._iceBoxes,
+    ..._hot,
+    ..._sweets,
+    ..._merch,
+    ..._beans,
+  ];
 
   @override
   List<Product> popular() => _iced;

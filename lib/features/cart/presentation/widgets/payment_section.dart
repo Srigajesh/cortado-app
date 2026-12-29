@@ -1,4 +1,8 @@
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/router/app_routes.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,7 +15,6 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_radio.dart';
-import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/app_svg.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/pressable_scale.dart';
@@ -75,9 +78,7 @@ class PaymentSection extends ConsumerWidget {
             separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.m),
             itemBuilder: (_, i) {
               if (i == cards.length) {
-                return _AddCard(
-                  onTap: () => AppSnackbar.show(context, AppStrings.comingSoon),
-                );
+                return _AddCard(onTap: () => context.push(AppRoutes.addCard));
               }
               final c = cards[i];
               return _CardTile(

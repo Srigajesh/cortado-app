@@ -20,4 +20,6 @@ class Cafe {
   final String phone;
   final String image;
   final List<String> services;
+
+  bool supports(String service) => services.contains(service);
 }

@@ -71,6 +71,7 @@ abstract final class AppStrings {
   static const String catAll = 'All';
   static const String catMerch = 'Merch';
   static const String catBeans = 'Coffee Beans';
+  static const String catIceBox = 'Ice Box';
   static const String popularNow = 'Popular now';
   static const String quickReorder = 'Quick reorder';
   static const String promoTitle1 = 'Get 30% off';
@@ -89,6 +90,16 @@ abstract final class AppStrings {
   static String added(String name) => '$name added to cart';
   // Header titles
   static const String selectCafe = 'Select Cafe';
+  static const String orderSetupTitle = 'Start your order';
+  static const String howToOrder = 'How would you like your order?';
+  static const String pickCafe = 'Choose a café';
+  static String notAvailableFor(String type) => 'Not available for $type';
+  static const String changeOrderSetup = 'Change';
+  static const String addToCart = 'Add to cart';
+  static const String productDetails = 'Details';
+  static const String itemNotFound = 'This item is no longer available.';
+  static String switchedType(String type, String cafe) =>
+      '$cafe doesn’t offer your order type — switched to $type';
   static const String myCart = 'My Cart';
   static const String myOrders = 'My Orders';
   static const String myProfile = 'My Profile';
@@ -194,4 +205,82 @@ abstract final class AppStrings {
       'Your profile and order history will be removed. This can’t be undone.';
   static const String confirm = 'Confirm';
   static const String genericError = 'Something went wrong. Please try again.';
+
+  // ── Inner pages: addresses, cars, cards, gift cards, order details ──
+  static const String fieldRequired = 'This field is required';
+  static const String done = 'Done';
+  static const String myAddresses = 'My Addresses';
+  static const String noAddresses =
+      'No saved addresses yet. Add one to use delivery.';
+  static const String addAddress = 'Add address';
+  static const String saveAddress = 'Save address';
+  static const String addressSaved = 'Address saved';
+  static const String deleteAddressTitle = 'Remove this address?';
+  static const String saveAs = 'Save as';
+  static const String areaLabel = 'Area';
+  static const String blockLabel = 'Block';
+  static const String roadLabel = 'Road';
+  static const String buildingLabel = 'Building';
+  static const String flatLabel = 'Flat (optional)';
+  static const String driverNotes = 'Notes for the driver';
+  static const String driverNotesHint = 'Landmark, gate code…';
+  static const String myCars = 'My Cars';
+  static const String noCars =
+      'No saved cars yet. Add your car for car pickup.';
+  static const String addCar = 'Add car';
+  static const String saveCar = 'Save car';
+  static const String carSaved = 'Car saved';
+  static const String deleteCarTitle = 'Remove this car?';
+  static const String carMake = 'Make';
+  static const String carModel = 'Model';
+  static const String carPlate = 'Plate number';
+  static const String carColor = 'Colour';
+  static const String saveCard = 'Save card';
+  static const String cardSaved = 'Card added';
+  static const String cardNumber = 'Card number';
+  static const String cardHolder = 'Card holder';
+  static const String expiry = 'Expiry';
+  static const String cardNumberInvalid = 'Enter the 16-digit card number';
+  static const String expiryInvalid = 'Enter a valid expiry';
+  static const String giftBalance = 'Gift card balance';
+  static const String redeemCode = 'Redeem a gift card';
+  static const String giftCode = 'Gift code';
+  static const String redeem = 'Redeem';
+  static const String giftCodeInvalid = 'Invalid or already used code';
+  static String giftRedeemed(String v) => '$v added to your gift balance';
+  static String giftBought(String code) => 'Gift card ready · code $code';
+  static const String buyGiftCard = 'Buy a gift card';
+  static const String giftRecipient = 'For (optional)';
+  static const String giftRecipientHint = 'Recipient name';
+  static const String myGiftCards = 'My gift cards';
+  static const String deliveryDetails = 'Delivery details';
+  static const String pickupDetails = 'Pickup details';
+  static const String carPickupDetails = 'Car pickup details';
+  static const String dineInDetails = 'Dine-in details';
+  static const String deliverTo = 'Deliver to';
+  static const String fromCafe = 'From';
+  static const String pickUpFrom = 'Pick up from';
+  static const String dineAt = 'Dine at';
+  static const String deliveryTime = 'Delivery time';
+  static const String pickupTime = 'Pickup time';
+  static const String arrivalTime = 'Arriving in';
+  static const String instructions = 'Instructions';
+  static const String leaveAtDoor = 'Leave at the door';
+  static const String collector = 'Who is collecting?';
+  static const String collectorName = 'Name';
+  static const String collectorHint = 'Collector name';
+  static const String pickupNote =
+      'Your order will be ready at the counter. Show your order number when you arrive.';
+  static const String yourCar = 'Your car';
+  static const String parkingSpot = 'Where are you parked?';
+  static const String parkingNote = 'Parking note';
+  static const String parkingHint = 'Bay number, nearby landmark…';
+  static const String carPickupNote =
+      'We’ll bring your order to your car once you arrive.';
+  static const String guests = 'Guests';
+  static String guestCount(int n) => n == 1 ? '1 guest' : '$n guests';
+  static const String seating = 'Seating';
+  static const String dineNotesHint = 'Birthday, high chair…';
+  static const String addressRequired = 'Add a delivery address first';
+  static const String carRequired = 'Add your car first';
 }

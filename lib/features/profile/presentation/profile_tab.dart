@@ -1,4 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../details/application/details_controller.dart';
+import '../../cart/data/payment_repository.dart';
+import '../../ordering/application/order_setup_controller.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,6 +37,12 @@ class ProfileTab extends ConsumerWidget {
     ref.read(cartProvider.notifier).clear();
     ref.read(ordersProvider.notifier).clear();
     ref.invalidate(selectedCafeProvider);
+    ref.invalidate(orderSetupDoneProvider);
+    ref.invalidate(addressBookProvider);
+    ref.invalidate(garageProvider);
+    ref.invalidate(giftCardsProvider);
+    ref.invalidate(orderDetailsProvider);
+    ref.invalidate(savedCardsProvider);
     ref.invalidate(favouritesProvider);
     ref.invalidate(menuCategoryProvider);
     ref.invalidate(menuQueryProvider);
@@ -91,12 +102,24 @@ class ProfileTab extends ConsumerWidget {
               () => context.push(AppRoutes.orders),
             ),
             _Item(AppAssets.plWallet, AppStrings.myWallet, soon),
-            _Item(AppAssets.plGift, AppStrings.giftCards, soon),
+            _Item(
+              AppAssets.plGift,
+              AppStrings.giftCards,
+              () => context.push(AppRoutes.giftCards),
+            ),
           ]),
           const SizedBox(height: AppSpacing.l),
           _Group([
-            _Item(AppAssets.plAddress, AppStrings.manageAddress, soon),
-            _Item(AppAssets.plCars, AppStrings.manageCars, soon),
+            _Item(
+              AppAssets.plAddress,
+              AppStrings.manageAddress,
+              () => context.push(AppRoutes.addresses),
+            ),
+            _Item(
+              AppAssets.plCars,
+              AppStrings.manageCars,
+              () => context.push(AppRoutes.cars),
+            ),
             _Item(
               AppAssets.plCafes,
               AppStrings.cafeList,

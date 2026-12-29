@@ -1,4 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/router/app_routes.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/constants/app_assets.dart';
@@ -67,6 +71,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
 
   static String _title(ProductCategory c) => switch (c) {
     ProductCategory.cold => AppStrings.catCold,
+    ProductCategory.iceBox => AppStrings.catIceBox,
     ProductCategory.hot => AppStrings.catHot,
     ProductCategory.sweets => AppStrings.catBakery,
     ProductCategory.merch => AppStrings.brewingProducts,
@@ -258,6 +263,7 @@ class _Grid extends StatelessWidget {
                   fluid: true,
                   product: a,
                   onAdd: () => onAdd(a),
+                  onTap: () => context.push(AppRoutes.product(a.id)),
                 ),
               ),
               const SizedBox(width: AppSpacing.l),
@@ -268,6 +274,7 @@ class _Grid extends StatelessWidget {
                         fluid: true,
                         product: b,
                         onAdd: () => onAdd(b),
+                        onTap: () => context.push(AppRoutes.product(b.id)),
                       ),
               ),
             ],

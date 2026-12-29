@@ -14,10 +14,14 @@ class ProductCard extends StatelessWidget {
     super.key,
     required this.product,
     required this.onAdd,
+    this.onTap,
     this.fluid = false,
   });
   final Product product;
   final VoidCallback onAdd;
+
+  /// Opens the product detail screen.
+  final VoidCallback? onTap;
 
   /// Grid mode: width/height come from the parent (2-up grid rows) instead of
   /// the fixed carousel size.
@@ -28,6 +32,15 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return PressableScale(
+      onTap: onTap,
+      scale: 0.98,
+      semanticLabel: product.name,
+      builder: (_, _) => _body(),
+    );
+  }
+
+  Widget _body() {
     return Container(
       width: fluid ? null : width,
       height: fluid ? null : height,

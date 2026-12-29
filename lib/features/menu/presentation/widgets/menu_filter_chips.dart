@@ -23,6 +23,7 @@ class MenuFilterChips extends StatefulWidget {
   static const List<(ProductCategory?, String)> filters = [
     (null, AppStrings.catAll),
     (ProductCategory.cold, AppStrings.catCold),
+    (ProductCategory.iceBox, AppStrings.catIceBox),
     (ProductCategory.hot, AppStrings.catHot),
     (ProductCategory.sweets, AppStrings.catBakery),
     (ProductCategory.merch, AppStrings.catMerch),

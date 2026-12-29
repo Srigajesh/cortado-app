@@ -5,7 +5,6 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/formatters.dart';
-import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_svg.dart';
 import '../../../../core/widgets/pressable_scale.dart';
 import '../../../../core/widgets/quantity_stepper.dart';
@@ -25,8 +24,7 @@ class CartItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
-      soft: true,
+    return Padding(
       padding: const EdgeInsets.all(12),
       child: Row(
         children: [
@@ -56,11 +54,23 @@ class CartItemCard extends StatelessWidget {
                       Expanded(
                         child: Padding(
                           padding: const EdgeInsets.only(top: 2),
-                          child: Text(
-                            line.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTypography.h4,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                line.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTypography.h4,
+                              ),
+                              if (line.options.isNotEmpty)
+                                Text(
+                                  line.options,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTypography.caption,
+                                ),
+                            ],
                           ),
                         ),
                       ),

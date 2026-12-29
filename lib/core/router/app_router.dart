@@ -1,5 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../features/details/presentation/address_screens.dart';
+import '../../features/details/presentation/car_screens.dart';
+import '../../features/details/presentation/card_gift_screens.dart';
+import '../../features/details/presentation/order_details_screens.dart';
+import '../../features/product/presentation/product_detail_screen.dart';
+
 import 'package:material_ui/material_ui.dart' show ValueNotifier;
 
 import '../../features/auth/application/session_controller.dart';
@@ -25,11 +32,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final signedIn = ref.read(sessionProvider) != null;
       final loc = state.matchedLocation;
-      if (!signedIn && loc == AppRoutes.home) return AppRoutes.onboarding;
-      if (signedIn && loc != AppRoutes.home && loc != AppRoutes.orders) {
-        return AppRoutes.home;
-      }
-      if (!signedIn && loc == AppRoutes.orders) return AppRoutes.onboarding;
+      const authFlow = {
+        AppRoutes.splash,
+        AppRoutes.onboarding,
+        AppRoutes.signIn,
+        AppRoutes.verifyOtp,
+        AppRoutes.createAccount,
+      };
+      final inAuth = authFlow.contains(loc);
+      if (!signedIn && !inAuth) return AppRoutes.onboarding;
+      if (signedIn && inAuth) return AppRoutes.home;
       return null;
     },
     routes: [
@@ -66,6 +78,64 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.orders,
         pageBuilder: (c, s) => AppTransitions.slide(s, const OrdersScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.productPattern,
+        pageBuilder: (c, s) => AppTransitions.slide(
+          s,
+          ProductDetailScreen(productId: s.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.addresses,
+        pageBuilder: (c, s) => AppTransitions.slide(
+          s,
+          AddressListScreen(pick: s.uri.queryParameters['pick'] == '1'),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.addAddress,
+        pageBuilder: (c, s) =>
+            AppTransitions.slide(s, const AddAddressScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.cars,
+        pageBuilder: (c, s) => AppTransitions.slide(
+          s,
+          CarListScreen(pick: s.uri.queryParameters['pick'] == '1'),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.addCar,
+        pageBuilder: (c, s) => AppTransitions.slide(s, const AddCarScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.addCard,
+        pageBuilder: (c, s) => AppTransitions.slide(s, const AddCardScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.giftCards,
+        pageBuilder: (c, s) => AppTransitions.slide(s, const GiftCardsScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.deliveryDetails,
+        pageBuilder: (c, s) =>
+            AppTransitions.slide(s, const DeliveryDetailsScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.pickupDetails,
+        pageBuilder: (c, s) =>
+            AppTransitions.slide(s, const PickupDetailsScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.carDetails,
+        pageBuilder: (c, s) =>
+            AppTransitions.slide(s, const CarPickupDetailsScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.dineInDetails,
+        pageBuilder: (c, s) =>
+            AppTransitions.slide(s, const DineInDetailsScreen()),
       ),
     ],
   );
